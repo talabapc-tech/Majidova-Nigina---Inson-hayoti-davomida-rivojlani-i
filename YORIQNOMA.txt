@@ -1,25 +1,26 @@
-"1-modul: Inson hayoti davomida rivojlanishi" - Raqamli ta'lim resursi (RTR)
-Muassasa: Shahrisabz Abu Ali ibn Sino nomidagi jamoat salomatligi texnikumi
+"1-modul: Inson hayoti davomida rivojlanişi" - Raqamli taʼlim resursi (RTR)
+Öqituvçi: Majidova Nigina
+Muassasa: Şahrisabz Abu Ali ibn Sino nomidagi jamoat salomatligi texnikumi
 Dastur: Pearson BTEC (60 soat, 20 dars, har biri 3 soat)
 
-KOMPYUTERDA ISHGA TUSHIRISH
-1. Butun "Inson-Rivojlanishi-RTR" papkasini fleshka yoki kompyuterga ko'chiring.
-2. "index.html" faylini Google Chrome, Microsoft Edge yoki Firefox brauzerida oching.
+KOMPYUTERDA IŞGA TUŞIRIŞ
+1. Butun "Inson-Rivojlanişi-RTR" papkasini fleşka yoki kompyuterga köçiring.
+2. "index.html" faylini Google Chrome, Microsoft Edge yoki Firefox brauzerida oçing.
 3. Internet talab qilinmaydi.
 
-TELEFONDA ISHGA TUSHIRISH
-1. ZIP faylni telefonga yuklab oling va fayl menejerida arxivdan chiqaring.
-2. Papkadagi "index.html" faylini brauzerda oching.
-Sayt internetda (Vercel) joylangan bo'lsa, brauzer menyusidan "Ilovani o'rnatish" tanlansa,
-telefonga ilova sifatida o'rnatiladi.
+TELEFONDA IŞGA TUŞIRIŞ
+1. ZIP faylni telefonga yuklab oling va fayl menejerida arxivdan çiqaring.
+2. Papkadagi "index.html" faylini brauzerda oçing.
+Sayt internetda (Vercel) joylangan bölsa, brauzer menyusidan "Ilovani örnatiş" tanlansa,
+telefonga ilova sifatida örnatiladi.
 
 PASTKI PANEL
-- Mavzular: 20 ta dars (A, B, C o'quv maqsadlari bo'yicha).
-- Bosqichlar: 6 ta hayot bosqichi va PIES (jismoniy, intellektual, hissiy, ijtimoiy) ma'lumotnomasi.
+- Mavzular: 20 ta dars (A, B, C öquv maqsadlari böyiça).
+- Bosqiçlar: 6 ta hayot bosqiçi va PIES (jismoniy, intellektual, hissiy, ijtimoiy) maʼlumotnomasi.
 - Testlar: mavzu testlari, yakuniy test (30 savol), imtihon rejimi (40 daqiqa).
-- Asboblar: PIES/omillar tahlilchisi, JSST kalkulyatori, 6 ta vaziyatli simulyator,
-  rivojlanish o'yini, imtihon, chop etiladigan blanklar, lug'at.
-- Natijalar: o'rganilgan mavzular, test natijalari, ko'rinish (yorug'/qorong'i).
+- Asboblar: PIES/omillar tahlilçisi, JSST kalkulyatori, 6 ta vaziyatli simulyator,
+  rivojlaniş öyini, imtihon, çop etiladigan blanklar, luğat.
+- Natijalar: örganilgan mavzular, test natijalari, köriniş (yoruğ/qoronği).
 
 TARKIBI
 index.html, manifest.webmanifest, sw.js, vercel.json

@@ -1,7 +1,7 @@
 {
-  "name": "1-modul: Inson hayoti davomida rivojlanishi",
-  "short_name": "Inson rivojlanishi",
-  "description": "Pearson BTEC 1-modul: Inson hayoti davomida rivojlanishi — raqamli ta'lim resursi (RTR)",
+  "name": "1-modul: Inson hayoti davomida rivojlanişi",
+  "short_name": "Inson rivojlanişi",
+  "description": "Pearson BTEC 1-modul: Inson hayoti davomida rivojlanişi — raqamli taʼlim resursi (RTR)",
   "lang": "uz",
   "start_url": "./index.html",
   "scope": "./",

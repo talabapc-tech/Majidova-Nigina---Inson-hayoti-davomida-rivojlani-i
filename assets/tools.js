@@ -26,19 +26,19 @@ window.IHR_INIT = function (A) {
   R.tools = function () {
     A.setTab('tools'); A.setBar({ title: 'Asboblar' });
     var items = [
-      ['#/stages', 'stages', 'Hayot bosqichlari va PIES', '6 bosqich bo‘yicha to‘liq ma’lumotnoma', 'teal'],
-      ['#/calc', 'calc', 'Salomatlik va rivojlanish kalkulyatori', 'BMI, uyqu, jismoniy faollik me’yorlari (JSST)', 'blue'],
-      ['#/sim', 'alert', 'Vaziyatli simulyator (Case-study)', '6 ta tarmoqlanuvchi klinik vaziyat', 'red'],
-      ['#/game', 'shuffle', 'Rivojlanish o‘yini', 'Ko‘rsatkich qaysi bosqich va PIES sohasida?', 'orange'],
+      ['#/stages', 'stages', 'Hayot bosqiçlari va PIES', '6 bosqiç böyiça töliq maʼlumotnoma', 'teal'],
+      ['#/calc', 'calc', 'Salomatlik va rivojlaniş kalkulyatori', 'BMI, uyqu, jismoniy faollik meʼyorlari (JSST)', 'blue'],
+      ['#/sim', 'alert', 'Vaziyatli simulyator (Case-study)', '6 ta tarmoqlanuvçi klinik vaziyat', 'red'],
+      ['#/game', 'shuffle', 'Rivojlaniş öyini', 'Körsatkiç qaysi bosqiç va PIES sohasida?', 'orange'],
       ['#/exam', 'clock', 'Imtihon rejimi', '30 savol, 40 daqiqa, A/B/C tahlil', 'green'],
-      ['#/blank', 'print', 'Chop etiladigan blanklar', 'Kuzatuv, xronologiya, farovonlik, MDT, baholash', 'purple'],
-      ['#/glossary', 'abc', 'Umumiy lug‘at', 'Barcha atamalar va kartochkalar', 'teal']
+      ['#/blank', 'print', 'Çop etiladigan blanklar', 'Kuzatuv, xronologiya, farovonlik, MDT, baholaş', 'purple'],
+      ['#/glossary', 'abc', 'Umumiy luğat', 'Barça atamalar va kartoçkalar', 'teal']
     ];
-    view.innerHTML = head('Asboblar', 'Amaliy va mustaqil mashg‘ulotlar uchun') +
+    view.innerHTML = head('Asboblar', 'Amaliy va mustaqil maşğulotlar uçun') +
       '<div class="list">' + items.map(function (x) {
         return '<a class="row c-' + x[4] + '" href="' + x[0] + '"><div class="ico">' + ic(x[1]) + '</div><div class="grow"><div class="t">' + x[2] + '</div><div class="s">' + x[3] + '</div></div>' + ic('chev', 'chev') + '</a>';
       }).join('') + '</div>' +
-      ('caches' in window && /^https?:$/.test(location.protocol) ? '<div class="list"><button class="row c-green" id="offl"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Internetsiz ishlash uchun yuklab olish</div><div class="s">Barcha 20 dars, plakatlar va simulyator qurilmaga saqlanadi</div></div><span class="val"></span></button></div>' : '') +
+      ('caches' in window && /^https?:$/.test(location.protocol) ? '<div class="list"><button class="row c-green" id="offl"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Internetsiz işlaş uçun yuklab oliş</div><div class="s">Barça 20 dars, plakatlar va simulyator qurilmaga saqlanadi</div></div><span class="val"></span></button></div>' : '') +
       '<div class="footer">' + esc(M.title) + '<br>' + esc(M.org) + '</div>';
     A.onScroll();
     var ob = $('#offl'); if (ob) ob.onclick = function () { offlineAll(ob); };
@@ -52,15 +52,15 @@ window.IHR_INIT = function (A) {
       return urls.reduce(function (p, u) {
         return p.then(function () { return c.add(u).catch(function () {}).then(function () { done++; lbl.textContent = Math.round(done / urls.length * 100) + '%'; }); });
       }, Promise.resolve());
-    }).then(function () { lbl.textContent = '✓'; btn.disabled = false; $('.s', btn).textContent = 'Tayyor: endi internetsiz ham ishlaydi'; });
+    }).then(function () { lbl.textContent = '✓'; btn.disabled = false; $('.s', btn).textContent = 'Tayyor: endi internetsiz ham işlaydi'; });
   }
 
   /* ======================================================
      HAYOT BOSQICHLARI VA PIES MA'LUMOTNOMASI
      ====================================================== */
   R.stages = function () {
-    A.setTab('stages'); A.setBar({ title: 'Hayot bosqichlari' });
-    view.innerHTML = head('Hayot bosqichlari', '6 bosqich · PIES yaxlit rivojlanish modeli') + '<div id="sbody"><div class="spinner"></div></div>';
+    A.setTab('stages'); A.setBar({ title: 'Hayot bosqiçlari' });
+    view.innerHTML = head('Hayot bosqiçlari', '6 bosqiç · PIES yaxlit rivojlaniş modeli') + '<div id="sbody"><div class="spinner"></div></div>';
     A.onScroll();
     loadScript('assets/stages.js' + V).then(function () {
       var data = window.IHR_STAGES || [], el = $('#sbody');
@@ -75,14 +75,14 @@ window.IHR_INIT = function (A) {
         $('#scard', el).innerHTML =
           '<div class="card c-' + s.color + '">' + A.cardH('stages', esc(s.name) + ' (' + esc(s.age) + ')') + '<p>' + esc(s.summary) + '</p>' +
           '<div class="pies-grid">' +
-            '<div class="pies-box c-teal"><b>P — Jismoniy rivojlanish</b><p>' + esc(s.pies.p) + '</p></div>' +
-            '<div class="pies-box c-blue"><b>I — Intellektual rivojlanish</b><p>' + esc(s.pies.i) + '</p></div>' +
-            '<div class="pies-box c-purple"><b>E — Hissiy rivojlanish</b><p>' + esc(s.pies.e) + '</p></div>' +
-            '<div class="pies-box c-orange"><b>S — Ijtimoiy rivojlanish</b><p>' + esc(s.pies.s) + '</p></div>' +
+            '<div class="pies-box c-teal"><b>P — Jismoniy rivojlaniş</b><p>' + esc(s.pies.p) + '</p></div>' +
+            '<div class="pies-box c-blue"><b>I — Intellektual rivojlaniş</b><p>' + esc(s.pies.i) + '</p></div>' +
+            '<div class="pies-box c-purple"><b>E — Hissiy rivojlaniş</b><p>' + esc(s.pies.e) + '</p></div>' +
+            '<div class="pies-box c-orange"><b>S — Ijtimoiy rivojlaniş</b><p>' + esc(s.pies.s) + '</p></div>' +
           '</div></div>' +
-          '<div class="card">' + A.cardH('check', 'Asosiy ko‘rsatkichlar va nazariyalar') + '<ul>' + s.milestones.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' +
-          '<div class="card c-red">' + A.cardH('heart', 'Keng tarqalgan xavflar va parvarish ehtiyojlari') + '<ul>' + s.care.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-          '<div class="btn-row"><a class="btn tonal" href="#/t/' + s.lesson + '">Tegishli darsni ochish (' + s.lesson + '-dars)</a></div></div>';
+          '<div class="card">' + A.cardH('check', 'Asosiy körsatkiçlar va nazariyalar') + '<ul>' + s.milestones.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="card c-red">' + A.cardH('heart', 'Keng tarqalgan xavflar va parvariş ehtiyojlari') + '<ul>' + s.care.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+          '<div class="btn-row"><a class="btn tonal" href="#/t/' + s.lesson + '">Tegişli darsni oçiş (' + s.lesson + '-dars)</a></div></div>';
       }
       $$('.chip', el).forEach(function (b) { b.onclick = function () { cur = +b.getAttribute('data-i'); draw(); }; });
       draw();
@@ -94,31 +94,31 @@ window.IHR_INIT = function (A) {
      ====================================================== */
   R.calc = function () {
     A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Kalkulyatorlar' });
-    view.innerHTML = head('Kalkulyatorlar', 'JSST me’yorlari va BMI hisoblagichi') +
+    view.innerHTML = head('Kalkulyatorlar', 'JSST meʼyorlari va BMI hisoblagiçi') +
       '<div class="card">' + A.cardH('calc', '1. Tana vazni indeksi (BMI / TVI)') +
-      '<div class="grid2"><div class="field"><label>Vazn (kg)</label><input id="cw" type="number" value="65" min="15" max="250"></div><div class="field"><label>Bo‘y (sm)</label><input id="ch" type="number" value="168" min="80" max="230"></div></div>' +
+      '<div class="grid2"><div class="field"><label>Vazn (kg)</label><input id="cw" type="number" value="65" min="15" max="250"></div><div class="field"><label>Böy (sm)</label><input id="ch" type="number" value="168" min="80" max="230"></div></div>' +
       '<div class="result-box" id="cbmi"></div></div>' +
-      '<div class="card c-blue">' + A.cardH('clock', '2. Hayot bosqichi bo‘yicha JSST uyqu va harakat me’yori') +
-      '<div class="field"><label>Hayot bosqichini tanlang</label><select id="cstage">' +
-        '<option value="0">Go‘daklik (0–2 yosh)</option><option value="1">Erta bolalik (3–8 yosh)</option><option value="2" selected>O‘smirlik (9–18 yosh)</option>' +
-        '<option value="3">Erta kattalik (19–45 yosh)</option><option value="4">O‘rta kattalik (46–65 yosh)</option><option value="5">Keksalik (65+ yosh)</option>' +
+      '<div class="card c-blue">' + A.cardH('clock', '2. Hayot bosqiçi böyiça JSST uyqu va harakat meʼyori') +
+      '<div class="field"><label>Hayot bosqiçini tanlang</label><select id="cstage">' +
+        '<option value="0">Gödaklik (0–2 yoş)</option><option value="1">Erta bolalik (3–8 yoş)</option><option value="2" selected>Ösmirlik (9–18 yoş)</option>' +
+        '<option value="3">Erta kattalik (19–45 yoş)</option><option value="4">Örta kattalik (46–65 yoş)</option><option value="5">Keksalik (65+ yoş)</option>' +
       '</select></div><div class="result-box" id="cwho"></div></div>' +
-      '<div class="warn">Hisob-kitoblar va JSST tavsiyalari ta’lim maqsadida berilgan; individual klinik holatda shifokor maslahati zarur.</div>';
+      '<div class="warn">Hisob-kitoblar va JSST tavsiyalari taʼlim maqsadida berilgan; individual klinik holatda şifokor maslahati zarur.</div>';
     A.onScroll();
     var WHO = [
-      ['11–17 soat/sutka', 'Kuniga kamida 180 daq faol o‘yin va harakat (ekran vaqti 0–1 soatgacha)'],
-      ['10–13 soat/sutka', 'Kuniga 60–180 daq faol harakat va ochiq havoda o‘yin'],
-      ['8–10 soat/sutka', 'Kuniga kamida 60 daq o‘rtacha-yuqori jismoniy faollik, haftada 3 marta mushak-suyak mashqlari'],
-      ['7–9 soat/sutka', 'Haftasiga 150–300 daq o‘rtacha aerob faollik + haftada 2 marta kuch mashqlari'],
+      ['11–17 soat/sutka', 'Kuniga kamida 180 daq faol öyin va harakat (ekran vaqti 0–1 soatgaça)'],
+      ['10–13 soat/sutka', 'Kuniga 60–180 daq faol harakat va oçiq havoda öyin'],
+      ['8–10 soat/sutka', 'Kuniga kamida 60 daq örtaça-yuqori jismoniy faollik, haftada 3 marta muşak-suyak maşqlari'],
+      ['7–9 soat/sutka', 'Haftasiga 150–300 daq örtaça aerob faollik + haftada 2 marta kuç maşqlari'],
       ['7–9 soat/sutka', 'Haftasiga 150–300 daq aerob faollik, yurak-qon tomir va stress nazorati'],
-      ['7–8 soat/sutka', 'Haftasiga 150 daq yengil-o‘rtacha harakat + haftada 3 marta muvozanat va yiqilishdan saqlanish mashqlari']
+      ['7–8 soat/sutka', 'Haftasiga 150 daq yengil-örtaça harakat + haftada 3 marta muvozanat va yiqilişdan saqlaniş maşqlari']
     ];
     function updBmi() {
       var w = num($('#cw').value), h = num($('#ch').value) / 100;
       if (!w || !h) return;
       var b = w / (h * h);
-      var t = b < 18.5 ? 'Vazn yetishmovchiligi' : b < 25 ? 'Me’yoriy vazn' : b < 30 ? 'Ortiqcha vazn' : 'Semizlik (xavf yuqori)';
-      $('#cbmi').innerHTML = '<b>' + fmt(b, 1) + ' kg/m²</b><small>' + t + ' · Sog‘lom oraliq: 18,5–24,9</small>';
+      var t = b < 18.5 ? 'Vazn yetişmovçiligi' : b < 25 ? 'Meʼyoriy vazn' : b < 30 ? 'Ortiqça vazn' : 'Semizlik (xavf yuqori)';
+      $('#cbmi').innerHTML = '<b>' + fmt(b, 1) + ' kg/m²</b><small>' + t + ' · Soğlom oraliq: 18,5–24,9</small>';
     }
     function updWho() {
       var x = WHO[+$('#cstage').value];
@@ -143,7 +143,7 @@ window.IHR_INIT = function (A) {
         var sc = all.filter(function (x) { return x.id === args[0]; })[0];
         if (sc) return runSim(el, sc);
       }
-      el.innerHTML = head('Vaziyatli simulyator', '6 ta tarmoqlanuvchi klinik va ijtimoiy parvarish vaziyati') +
+      el.innerHTML = head('Vaziyatli simulyator', '6 ta tarmoqlanuvçi klinik va ijtimoiy parvariş vaziyati') +
         '<div class="list">' + all.map(function (s, i) {
           return '<a class="row c-' + ['teal', 'orange', 'purple', 'red', 'blue', 'green'][i % 6] + '" href="#/sim/' + s.id + '"><div class="ico">' + (i + 1) + '</div><div class="grow"><div class="t">' + esc(s.title) + '</div><div class="s">' + esc(s.stage) + ' · ' + esc(s.level) + '</div></div>' + ic('chev', 'chev') + '</a>';
         }).join('') + '</div>';
@@ -161,9 +161,9 @@ window.IHR_INIT = function (A) {
       }
       if (node.end) {
         var col = node.result === 'good' ? 'green' : node.result === 'ok' ? 'orange' : 'red';
-        var ttl = node.result === 'good' ? 'A’lo qaror!' : node.result === 'ok' ? 'Qisman to‘g‘ri' : 'Xavfli qaror';
+        var ttl = node.result === 'good' ? 'Aʼlo qaror!' : node.result === 'ok' ? 'Qisman töğri' : 'Xavfli qaror';
         h += '<div class="card c-' + col + '">' + A.cardH('star', ttl) + '<p>' + esc(node.text) + '</p>' +
-          '<div class="btn-row"><button class="btn" id="sagn">Qayta o‘ynash</button><a class="btn tonal" href="#/sim">Barcha vaziyatlar</a></div></div>';
+          '<div class="btn-row"><button class="btn" id="sagn">Qayta öynaş</button><a class="btn tonal" href="#/sim">Barça vaziyatlar</a></div></div>';
         el.innerHTML = h;
         $('#sagn', el).onclick = function () { cur = sc.start; hist = []; draw(); };
       } else {
@@ -186,33 +186,33 @@ window.IHR_INIT = function (A) {
      RIVOJLANISH O'YINI
      ====================================================== */
   R.game = function () {
-    A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Rivojlanish o‘yini' });
+    A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Rivojlaniş öyini' });
     var CARDS = [
-      ['Tug‘ma reflekslar, 12 oyda ilk qadam va so‘zlar', 'Go‘daklik (0–2)'],
-      ['Parallel o‘yindan hamkorlikdagi o‘yinga o‘tish', 'Erta bolalik (3–8)'],
-      ['Balog‘atga yetishish, birlamchi va ikkilamchi jinsiy belgilar', 'O‘smirlik (9–18)'],
-      ['Jismoniy cho‘qqi, kasbiy karyera va oila qurish', 'Erta kattalik (19–45)'],
-      ['Menopauza, soch oqarishi, «bo‘sh uya» sindromi', 'O‘rta kattalik (46–65)'],
-      ['Nafaqaga chiqish, osteoporoz va kognitiv sekinlashuv xavfi', 'Keksalik (65+)'],
-      ['Yirik va mayda motorika, tana bo‘yi va vazni o‘sishi', 'P — Jismoniy'],
-      ['Til rivojlanishi, xotira, muammoli vaziyatni yechish', 'I — Intellektual'],
-      ['Bog‘lanish (Bowlby), o‘zini baholash va hissiy barqarorlik', 'E — Hissiy'],
-      ['Do‘stlik, tengdoshlar ta’siri va jamiyatda rol egallash', 'S — Ijtimoiy'],
-      ['O‘roqsimon hujayrali kamqonlik va Xantington kasalligi', 'Genetik omil'],
-      ['Emlashlar, skrining va sog‘lom ovqatlanish targ‘iboti', 'Profilaktika']
+      ['Tuğma reflekslar, 12 oyda ilk qadam va sözlar', 'Gödaklik (0–2)'],
+      ['Parallel öyindan hamkorlikdagi öyinga ötiş', 'Erta bolalik (3–8)'],
+      ['Baloğatga yetişiş, birlamçi va ikkilamçi jinsiy belgilar', 'Ösmirlik (9–18)'],
+      ['Jismoniy çöqqi, kasbiy karyera va oila quriş', 'Erta kattalik (19–45)'],
+      ['Menopauza, soç oqarişi, «böş uya» sindromi', 'Örta kattalik (46–65)'],
+      ['Nafaqaga çiqiş, osteoporoz va kognitiv sekinlaşuv xavfi', 'Keksalik (65+)'],
+      ['Yirik va mayda motorika, tana böyi va vazni ösişi', 'P — Jismoniy'],
+      ['Til rivojlanişi, xotira, muammoli vaziyatni yeçiş', 'I — Intellektual'],
+      ['Boğlaniş (Bowlby), özini baholaş va hissiy barqarorlik', 'E — Hissiy'],
+      ['Döstlik, tengdoşlar taʼsiri va jamiyatda rol egallaş', 'S — Ijtimoiy'],
+      ['Öroqsimon hujayrali kamqonlik va Xantington kasalligi', 'Genetik omil'],
+      ['Emlaşlar, skrining va soğlom ovqatlaniş tarğiboti', 'Profilaktika']
     ];
-    var ALL_ANS = ['Go‘daklik (0–2)', 'Erta bolalik (3–8)', 'O‘smirlik (9–18)', 'Erta kattalik (19–45)', 'O‘rta kattalik (46–65)', 'Keksalik (65+)', 'P — Jismoniy', 'I — Intellektual', 'E — Hissiy', 'S — Ijtimoiy', 'Genetik omil', 'Profilaktika'];
+    var ALL_ANS = ['Gödaklik (0–2)', 'Erta bolalik (3–8)', 'Ösmirlik (9–18)', 'Erta kattalik (19–45)', 'Örta kattalik (46–65)', 'Keksalik (65+)', 'P — Jismoniy', 'I — Intellektual', 'E — Hissiy', 'S — Ijtimoiy', 'Genetik omil', 'Profilaktika'];
     var deck = shuffle(CARDS).slice(0, 10), idx = 0, score = 0;
     function draw() {
       if (idx >= deck.length) {
         var p = Math.round(score / deck.length * 100);
-        view.innerHTML = head('O‘yin tugadi', '') + '<div class="card result c-teal"><div class="gauge" style="--p:' + p + '"><div><b>' + score + '/' + deck.length + '</b><span>' + p + '%</span></div></div><h2>' + (p >= 80 ? 'Ajoyib natija!' : 'Yana bir bor urinib ko‘ring') + '</h2><div class="btn-row"><button class="btn" id="gagn">Qayta o‘ynash</button></div></div>';
+        view.innerHTML = head('Öyin tugadi', '') + '<div class="card result c-teal"><div class="gauge" style="--p:' + p + '"><div><b>' + score + '/' + deck.length + '</b><span>' + p + '%</span></div></div><h2>' + (p >= 80 ? 'Ajoyib natija!' : 'Yana bir bor urinib köring') + '</h2><div class="btn-row"><button class="btn" id="gagn">Qayta öynaş</button></div></div>';
         $('#gagn').onclick = function () { R.game(); };
         A.onScroll(); return;
       }
       var c = deck[idx];
       var opts = shuffle([c[1]].concat(shuffle(ALL_ANS.filter(function (x) { return x !== c[1]; })).slice(0, 3)));
-      view.innerHTML = head('Rivojlanish o‘yini', 'Mos bosqich, PIES sohasi yoki omilni toping') +
+      view.innerHTML = head('Rivojlaniş öyini', 'Mos bosqiç, PIES sohasi yoki omilni toping') +
         '<div class="q-meta"><span>Raund ' + (idx + 1) + ' / ' + deck.length + '</span><span>Ball: ' + score + '</span></div><div class="q-bar"><i style="width:' + (idx / deck.length * 100) + '%"></i></div>' +
         '<div class="card"><div class="q-text" style="margin:0">' + esc(c[0]) + '</div></div>' +
         opts.map(function (o, k) { return '<button class="opt" data-v="' + esc(o) + '"><span class="let">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>'; }).join('');
@@ -234,8 +234,8 @@ window.IHR_INIT = function (A) {
      ====================================================== */
   R.exam = function () {
     A.setTab('tests'); A.setBar({ back: '#/tests', title: 'Imtihon' });
-    view.innerHTML = head('Imtihon rejimi', '30 ta savol · 40 daqiqa · A, B, C o‘quv maqsadlari bo‘yicha') +
-      '<div class="card"><p>Imtihonda barcha 20 darsdan tasodifiy 30 ta savol beriladi. Yakunida umumiy ball va har bir o‘quv maqsadi (A, B, C) bo‘yicha natija ko‘rsatiladi.</p><div class="btn-row"><button class="btn" id="estart">Imtihonni boshlash</button></div></div>';
+    view.innerHTML = head('Imtihon rejimi', '30 ta savol · 40 daqiqa · A, B, C öquv maqsadlari böyiça') +
+      '<div class="card"><p>Imtihonda barça 20 darsdan tasodifiy 30 ta savol beriladi. Yakunida umumiy ball va har bir öquv maqsadi (A, B, C) böyiça natija körsatiladi.</p><div class="btn-row"><button class="btn" id="estart">Imtihonni boşlaş</button></div></div>';
     A.onScroll();
     $('#estart').onclick = function () {
       view.innerHTML = '<div class="spinner"></div>';
@@ -260,7 +260,7 @@ window.IHR_INIT = function (A) {
             '<div class="qgrid">' + qs.map(function (_, i) { return '<button class="qn' + (i === cur ? ' cur' : ans[i] >= 0 ? ' done' : '') + '" data-i="' + i + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
             '<div class="q-text">' + rich(q.q) + '</div>' +
             q.o.map(function (o, k) { return '<button class="opt' + (ans[cur] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="let">' + 'ABCD'[k] + '</span><span>' + rich(o) + '</span></button>'; }).join('') +
-            '<div class="btn-row"><button class="btn gray" id="epv"' + (cur ? '' : ' disabled') + '>Oldingi</button><button class="btn" id="enx">' + (cur + 1 < qs.length ? 'Keyingi' : 'Yakunlash') + '</button></div>';
+            '<div class="btn-row"><button class="btn gray" id="epv"' + (cur ? '' : ' disabled') + '>Oldingi</button><button class="btn" id="enx">' + (cur + 1 < qs.length ? 'Keyingi' : 'Yakunlaş') + '</button></div>';
           $$('.qn', view).forEach(function (b) { b.onclick = function () { cur = +b.getAttribute('data-i'); draw(); }; });
           $$('.opt', view).forEach(function (b) { b.onclick = function () { ans[cur] = +b.getAttribute('data-k'); draw(); }; });
           $('#epv').onclick = function () { cur--; draw(); };
@@ -276,7 +276,7 @@ window.IHR_INIT = function (A) {
           var p = Math.round(ok / qs.length * 100), g = A.grade(p);
           var ex = get('exams', []); ex.push({ p: p, ok: ok, n: qs.length, g: g[2], at: dstamp(Date.now()) }); put('exams', ex.slice(-15));
           view.innerHTML = '<div class="card result c-' + g[1] + '"><div class="gauge" style="--p:' + p + '"><div><b>' + p + '%</b><span>' + ok + ' / ' + qs.length + '</span></div></div><h2>' + g[0] + '</h2><p class="muted">Baho: ' + g[2] + '</p></div>' +
-            '<div class="card">' + A.cardH('chart', 'O‘quv maqsadlari bo‘yicha natija') +
+            '<div class="card">' + A.cardH('chart', 'Öquv maqsadlari böyiça natija') +
             ['A', 'B', 'C'].map(function (s, si) {
               var sp = byS[s][1] ? Math.round(byS[s][0] / byS[s][1] * 100) : 0;
               return '<div class="sec-res c-' + ['teal', 'purple', 'blue'][si] + '"><b>' + s + ' maqsad</b><div class="bar"><i style="width:' + sp + '%"></i></div><span>' + byS[s][0] + '/' + byS[s][1] + ' (' + sp + '%)</span></div>';
@@ -297,43 +297,43 @@ window.IHR_INIT = function (A) {
     A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Blanklar' });
     var BLANKS = [
       {
-        t: '1. Go‘dak rivojlanishi kuzatuv varaqasi (A1)',
-        html: '<div class="blank"><h4>1-modul: Inson hayoti davomida rivojlanishi (A1)</h4><h3>GO‘DAKLIK DAVRI KUZATUV VARAQASI (0–2 YOSH)</h3>' +
-          '<div class="ln-f"><b>Talaba F.I.Sh.:</b></div><div class="ln-f"><b>Guruh / Sana:</b></div>' +
-          '<table><tr><th>Rivojlanish sohasi (PIES)</th><th>Kuzatilgan xulq-atvor / ko‘nikma</th><th>Yosh oralig‘i</th><th>Izoh</th></tr>' +
+        t: '1. Gödak rivojlanişi kuzatuv varaqasi (A1)',
+        html: '<div class="blank"><h4>1-modul: Inson hayoti davomida rivojlanişi (A1)</h4><h3>GÖDAKLIK DAVRI KUZATUV VARAQASI (0–2 YOŞ)</h3>' +
+          '<div class="ln-f"><b>Talaba F.I.Ş.:</b></div><div class="ln-f"><b>Guruh / Sana:</b></div>' +
+          '<table><tr><th>Rivojlaniş sohasi (PIES)</th><th>Kuzatilgan xulq-atvor / könikma</th><th>Yoş oraliği</th><th>Izoh</th></tr>' +
           '<tr><td><b>Jismoniy (yirik motorika)</b></td><td></td><td></td><td></td></tr>' +
           '<tr><td><b>Jismoniy (mayda motorika)</b></td><td></td><td></td><td></td></tr>' +
           '<tr><td><b>Intellektual (til/idrok)</b></td><td></td><td></td><td></td></tr>' +
-          '<tr><td><b>Hissiy (bog‘lanish)</b></td><td></td><td></td><td></td></tr>' +
+          '<tr><td><b>Hissiy (boğlaniş)</b></td><td></td><td></td><td></td></tr>' +
           '<tr><td><b>Ijtimoiy (muloqot)</b></td><td></td><td></td><td></td></tr></table></div>'
       },
       {
-        t: '2. Hayot yo‘li PIES xronologiyasi',
-        html: '<div class="blank"><h4>1-modul: Inson hayoti davomida rivojlanishi</h4><h3>OLTI HAYOT BOSQICHI PIES XRONOLOGIYASI</h3>' +
-          '<table><tr><th>Hayot bosqichi</th><th>Yosh</th><th>Jismoniy (P)</th><th>Intellektual (I)</th><th>Hissiy (E)</th><th>Ijtimoiy (S)</th></tr>' +
-          '<tr><td>Go‘daklik</td><td>0–2</td><td></td><td></td><td></td><td></td></tr>' +
+        t: '2. Hayot yöli PIES xronologiyasi',
+        html: '<div class="blank"><h4>1-modul: Inson hayoti davomida rivojlanişi</h4><h3>OLTI HAYOT BOSQIÇI PIES XRONOLOGIYASI</h3>' +
+          '<table><tr><th>Hayot bosqiçi</th><th>Yoş</th><th>Jismoniy (P)</th><th>Intellektual (I)</th><th>Hissiy (E)</th><th>Ijtimoiy (S)</th></tr>' +
+          '<tr><td>Gödaklik</td><td>0–2</td><td></td><td></td><td></td><td></td></tr>' +
           '<tr><td>Erta bolalik</td><td>3–8</td><td></td><td></td><td></td><td></td></tr>' +
-          '<tr><td>O‘smirlik</td><td>9–18</td><td></td><td></td><td></td><td></td></tr>' +
+          '<tr><td>Ösmirlik</td><td>9–18</td><td></td><td></td><td></td><td></td></tr>' +
           '<tr><td>Erta kattalik</td><td>19–45</td><td></td><td></td><td></td><td></td></tr>' +
-          '<tr><td>O‘rta kattalik</td><td>46–65</td><td></td><td></td><td></td><td></td></tr>' +
+          '<tr><td>Örta kattalik</td><td>46–65</td><td></td><td></td><td></td><td></td></tr>' +
           '<tr><td>Keksalik</td><td>65+</td><td></td><td></td><td></td><td></td></tr></table></div>'
       },
       {
-        t: '3. Keksalik davri farovonlik va MDT parvarish rejasi (A6 / C4)',
-        html: '<div class="blank"><h4>Shaxsga yo‘naltirilgan ko‘p tarmoqli parvarish</h4><h3>SHAXSIY FAROVONLIK VA PARVARISH REJASI</h3>' +
-          '<div class="ln-f"><b>Shaxs ismi va yoshi:</b></div><div class="ln-f"><b>Asosiy sog‘liq va parvarish ehtiyojlari:</b></div>' +
-          '<table><tr><th>Yo‘nalish</th><th>Joriy holat / qiyinchilik</th><th>Jalb etiladigan mutaxassis (MDT)</th><th>Kutilayotgan natija</th></tr>' +
-          '<tr><td>Harakatlanish va jismoniy salomatlik</td><td></td><td></td><td></td></tr>' +
+        t: '3. Keksalik davri farovonlik va MDT parvariş rejasi (A6 / C4)',
+        html: '<div class="blank"><h4>Şaxsga yönaltirilgan köp tarmoqli parvariş</h4><h3>ŞAXSIY FAROVONLIK VA PARVARIŞ REJASI</h3>' +
+          '<div class="ln-f"><b>Şaxs ismi va yoşi:</b></div><div class="ln-f"><b>Asosiy soğliq va parvariş ehtiyojlari:</b></div>' +
+          '<table><tr><th>Yönaliş</th><th>Joriy holat / qiyinçilik</th><th>Jalb etiladigan mutaxassis (MDT)</th><th>Kutilayotgan natija</th></tr>' +
+          '<tr><td>Harakatlaniş va jismoniy salomatlik</td><td></td><td></td><td></td></tr>' +
           '<tr><td>Ruhiy va hissiy farovonlik</td><td></td><td></td><td></td></tr>' +
-          '<tr><td>Ijtimoiy aloqa va yashash sharoiti</td><td></td><td></td><td></td></tr>' +
-          '<tr><td>Ovqatlanish va profilaktika</td><td></td><td></td><td></td></tr></table>' +
-          '<div class="ln-f"><b>Shaxsning o‘z fikri va roziligi:</b></div></div>'
+          '<tr><td>Ijtimoiy aloqa va yaşaş şaroiti</td><td></td><td></td><td></td></tr>' +
+          '<tr><td>Ovqatlaniş va profilaktika</td><td></td><td></td><td></td></tr></table>' +
+          '<div class="ln-f"><b>Şaxsning öz fikri va roziligi:</b></div></div>'
       }
     ];
     var cur = 0;
-    view.innerHTML = head('Blanklar', 'Chop etish yoki PDF sifatida saqlash uchun') +
+    view.innerHTML = head('Blanklar', 'Çop etiş yoki PDF sifatida saqlaş uçun') +
       '<div class="chips-wrap"><div class="chips">' + BLANKS.map(function (b, i) { return '<button class="chip" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(b.t) + '</button>'; }).join('') + '</div></div>' +
-      '<div id="bprev"></div><div class="btn-row"><button class="btn" id="bpr">' + ic('print') + 'Chop etish / PDF saqlash</button></div>';
+      '<div id="bprev"></div><div class="btn-row"><button class="btn" id="bpr">' + ic('print') + 'Çop etiş / PDF saqlaş</button></div>';
     function draw() {
       $$('.chip', view).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === cur); });
       $('#bprev').innerHTML = BLANKS[cur].html;

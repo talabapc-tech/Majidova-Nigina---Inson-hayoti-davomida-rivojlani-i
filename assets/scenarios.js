@@ -2,170 +2,170 @@ window.IHR_S = window.IHR_S || {};
 window.IHR_S.all = [
   {
     id: "boglanish",
-    title: "Go‘dakda bog‘lanish va erta rivojlanish",
-    stage: "A1 · Go‘daklik (0–2 yosh)",
+    title: "Gödakda boğlaniş va erta rivojlaniş",
+    stage: "A1 · Gödaklik (0–2 yoş)",
     level: "Oson",
-    intro: "Siz poliklinika hamshirasiz. 14 oylik Jasurni onasi rejali ko‘rikka olib keldi. Ona ishga chiqqanidan beri bolaning tez-tez yig‘lashi va begonalardan cho‘chishidan xavotirda.",
+    intro: "Siz poliklinika hamşirasiz. 14 oylik Jasurni onasi rejali körikka olib keldi. Ona işga çiqqanidan beri bolaning tez-tez yiğlaşi va begonalardan çöçişidan xavotirda.",
     start: "n1",
     nodes: {
       n1: {
-        text: "Ko‘rikda Jasur onasi xonadan bir daqiqaga chiqqanda yig‘ladi, ona qaytib quchoqlaganda esa 20 soniyada tinchlanib, o‘yinchoq bilan o‘ynashda davom etdi. Bo‘yi va vazni me’yorda, 5–6 ta so‘z aytadi.",
+        text: "Körikda Jasur onasi xonadan bir daqiqaga çiqqanda yiğladi, ona qaytib quçoqlaganda esa 20 soniyada tinçlanib, öyinçoq bilan öynaşda davom etdi. Böyi va vazni meʼyorda, 5–6 ta söz aytadi.",
         opts: [
-          { t: "Onani tinchlantirish: bu Ainsworth bo‘yicha «ishonchli bog‘lanish» belgisi ekanini tushuntirish va o‘yin/muloqotni davom ettirishni tavsiya qilish", next: "n2", ok: true, fb: "To‘g‘ri! Ona ketganda xavotirlanib, qaytganda tez tinchlanish ishonchli bog‘lanishning sog‘lom belgisidir." },
-          { t: "Bolada og‘ir ruhiy buzilish bor deb zudlik bilan statsionarga yotqizishni aytish", next: "e3", ok: false, fb: "Ajralish xavotiri 14 oylik go‘dakda tabiiy bosqich; asossiz qo‘rqitish noto‘g‘ri." },
-          { t: "Onaga bolani umuman quchoqlamaslikni, yig‘lasa e’tibor bermaslikni maslahat berish", next: "e2", ok: false, fb: "Hissiy javob bermaslik ishonchsiz bog‘lanish xavfini oshiradi." }
+          { t: "Onani tinçlantiriş: bu Ainsworth böyiça «işonçli boğlaniş» belgisi ekanini tuşuntiriş va öyin/muloqotni davom ettirişni tavsiya qiliş", next: "n2", ok: true, fb: "Töğri! Ona ketganda xavotirlanib, qaytganda tez tinçlaniş işonçli boğlanişning soğlom belgisidir." },
+          { t: "Bolada oğir ruhiy buziliş bor deb zudlik bilan statsionarga yotqizişni aytiş", next: "e3", ok: false, fb: "Ajraliş xavotiri 14 oylik gödakda tabiiy bosqiç; asossiz qörqitiş notöğri." },
+          { t: "Onaga bolani umuman quçoqlamaslikni, yiğlasa eʼtibor bermaslikni maslahat beriş", next: "e2", ok: false, fb: "Hissiy javob bermaslik işonçsiz boğlaniş xavfini oşiradi." }
         ]
       },
       n2: {
-        text: "Ona: «Jasur hali 2 so‘zli gap aytmayapti, faqat 5–6 so‘z aytadi va endi mustaqil yurayapti. Bu normalmi?» deb so‘raydi.",
+        text: "Ona: «Jasur hali 2 sözli gap aytmayapti, faqat 5–6 söz aytadi va endi mustaqil yurayapti. Bu normalmi?» deb söraydi.",
         opts: [
-          { t: "14 oyda ilk so‘zlar va mustaqil yurish me’yorga mosligini tushuntirish, har kuni kitob ko‘rsatish va suhbatlashish orqali nutqni rag‘batlantirishni tavsiya etish", next: "e1", ok: true, fb: "To‘g‘ri. 12–15 oyda ilk so‘zlar va yurish me’yoriy ko‘rsatkich, 2 so‘zli iboralar odatda 18–24 oyda paydo bo‘ladi." },
-          { t: "Bolaga kuniga 4 soat telefon/multfilm qo‘yib berishni tavsiya qilish", next: "e2", ok: false, fb: "JSST 2 yoshgacha ekran vaqtini cheklashni tavsiya etadi; jonli muloqot muhim." }
+          { t: "14 oyda ilk sözlar va mustaqil yuriş meʼyorga mosligini tuşuntiriş, har kuni kitob körsatiş va suhbatlaşiş orqali nutqni rağbatlantirişni tavsiya etiş", next: "e1", ok: true, fb: "Töğri. 12–15 oyda ilk sözlar va yuriş meʼyoriy körsatkiç, 2 sözli iboralar odatda 18–24 oyda paydo böladi." },
+          { t: "Bolaga kuniga 4 soat telefon/multfilm qöyib berişni tavsiya qiliş", next: "e2", ok: false, fb: "JSST 2 yoşgaça ekran vaqtini çeklaşni tavsiya etadi; jonli muloqot muhim." }
         ]
       },
-      e1: { end: true, result: "good", text: "Ona tinchlandi, go‘dakning jismoniy, intellektual va hissiy rivojlanishi to‘g‘ri baholandi. Ishonchli bog‘lanish va rag‘batlantiruvchi muhit kelajakdagi rivojlanish poydevoridir." },
-      e2: { end: true, result: "ok", text: "Asosiy xavf yo‘q, ammo onaga zamonaviy dalillarga asoslangan (JSST va Bowlby/Ainsworth) maslahat berilmadi." },
-      e3: { end: true, result: "bad", text: "Asossiz tashxis onada kuchli stress uyg‘otdi va tibbiy xizmatga ishonch pasaydi. Yoshga xos rivojlanish me’yorlarini aniq bilish zarur." }
+      e1: { end: true, result: "good", text: "Ona tinçlandi, gödakning jismoniy, intellektual va hissiy rivojlanişi töğri baholandi. Işonçli boğlaniş va rağbatlantiruvçi muhit kelajakdagi rivojlaniş poydevoridir." },
+      e2: { end: true, result: "ok", text: "Asosiy xavf yöq, ammo onaga zamonaviy dalillarga asoslangan (JSST va Bowlby/Ainsworth) maslahat berilmadi." },
+      e3: { end: true, result: "bad", text: "Asossiz taşxis onada kuçli stress uyğotdi va tibbiy xizmatga işonç pasaydi. Yoşga xos rivojlaniş meʼyorlarini aniq biliş zarur." }
     }
   },
   {
     id: "osmir_kiberbulling",
-    title: "O‘smir, tengdoshlar bosimi va kiberbulling",
-    stage: "A3 · O‘smirlik (9–18 yosh)",
-    level: "O‘rta",
-    intro: "Siz maktab hamshirasiz. 14 yoshli Malika tez-tez bosh og‘rig‘i va charchoq bilan xonangizga kirmoqda. Suhbatda uning uyqusi buzilgani va maktabga kelgisi kelmayotgani ma’lum bo‘ldi.",
+    title: "Ösmir, tengdoşlar bosimi va kiberbulling",
+    stage: "A3 · Ösmirlik (9–18 yoş)",
+    level: "Örta",
+    intro: "Siz maktab hamşirasiz. 14 yoşli Malika tez-tez boş oğriği va çarçoq bilan xonangizga kirmoqda. Suhbatda uning uyqusi buzilgani va maktabga kelgisi kelmayotgani maʼlum böldi.",
     start: "n1",
     nodes: {
       n1: {
-        text: "Malika ishonib aytadiki, ijtimoiy tarmoqda uning tashqi ko‘rinishi haqida salbiy izohlar yozishyapti, sinfdoshlari esa «zamonaviy bo‘lish uchun» elektron sigareta sinab ko‘rishga undayapti.",
+        text: "Malika işonib aytadiki, ijtimoiy tarmoqda uning taşqi körinişi haqida salbiy izohlar yozişyapti, sinfdoşlari esa «zamonaviy böliş uçun» elektron sigareta sinab körişga undayapti.",
         opts: [
-          { t: "Malikani hukm qilmasdan faol tinglash, his-tuyg‘ularini tasdiqlash, dalillarni saqlash va xavfsizlik rejasini birga muhokama qilish", next: "n2", ok: true, fb: "To‘g‘ri! O‘smirda ishonchli muloqot va ayblamasdan qo‘llab-quvvatlash birinchi qadam." },
-          { t: "«O‘zing telefon ishlatmasang bunday bo‘lmasdi» deb uni ayblash", next: "e3", ok: false, fb: "Jabrlanuvchini ayblash o‘smirning o‘zini baholashini yanada tushiradi va yordam so‘rashdan qaytaradi." },
-          { t: "Faqat bosh og‘rig‘i haqida gapirib, ijtimoiy tarmoq mavzusini e’tiborsiz qoldirish", next: "e2", ok: false, fb: "Psixosomatik shikoyatlar ortidagi hissiy sabab hal qilinmay qoladi." }
+          { t: "Malikani hukm qilmasdan faol tinglaş, his-tuyğularini tasdiqlaş, dalillarni saqlaş va xavfsizlik rejasini birga muhokama qiliş", next: "n2", ok: true, fb: "Töğri! Ösmirda işonçli muloqot va ayblamasdan qöllab-quvvatlaş birinçi qadam." },
+          { t: "«Özing telefon işlatmasang bunday bölmasdi» deb uni ayblaş", next: "e3", ok: false, fb: "Jabrlanuvçini ayblaş ösmirning özini baholaşini yanada tuşiradi va yordam söraşdan qaytaradi." },
+          { t: "Faqat boş oğriği haqida gapirib, ijtimoiy tarmoq mavzusini eʼtiborsiz qoldiriş", next: "e2", ok: false, fb: "Psixosomatik şikoyatlar ortidagi hissiy sabab hal qilinmay qoladi." }
         ]
       },
       n2: {
-        text: "Keyingi bosqichda kiberbulling va tengdoshlar bosimini hal qilish uchun qanday jamoaviy harakat to‘g‘ri?",
+        text: "Keyingi bosqiçda kiberbulling va tengdoşlar bosimini hal qiliş uçun qanday jamoaviy harakat töğri?",
         opts: [
-          { t: "Malikaning roziligi bilan ota-ona va maktab psixologini jalb qilish, onlayn xavfsizlik (bloklash, shikoyat) va tengdoshlar bosimiga «yo‘q» deyish ko‘nikmalarini mashq qilish", next: "e1", ok: true, fb: "A’lo! Ko‘p tomonlama qo‘llab-quvvatlash (oila + psixolog + tibbiy xodim) eng samarali yondashuv." },
-          { t: "Malikaga sinfdoshlariga xuddi shunday haqorat bilan javob qaytarishni maslahat berish", next: "e3", ok: false, fb: "Qarama-qarshi tajovuz kiberbullingni kuchaytiradi." }
+          { t: "Malikaning roziligi bilan ota-ona va maktab psixologini jalb qiliş, onlayn xavfsizlik (bloklaş, şikoyat) va tengdoşlar bosimiga «yöq» deyiş könikmalarini maşq qiliş", next: "e1", ok: true, fb: "Aʼlo! Köp tomonlama qöllab-quvvatlaş (oila + psixolog + tibbiy xodim) eng samarali yondaşuv." },
+          { t: "Malikaga sinfdoşlariga xuddi şunday haqorat bilan javob qaytarişni maslahat beriş", next: "e3", ok: false, fb: "Qarama-qarşi tajovuz kiberbullingni kuçaytiradi." }
         ]
       },
-      e1: { end: true, result: "good", text: "Malika o‘zini xavfsiz his qildi, psixolog va ota-onasi bilan birga qo‘llab-quvvatlandi. Uyqusi va o‘ziga ishonchi tiklandi." },
-      e2: { end: true, result: "ok", text: "Jismoniy belgi yumshadi, lekin kiberbulling va ruhiy bosim davom etdi." },
-      e3: { end: true, result: "bad", text: "Malika o‘zini yolg‘iz his qilib yordamdan voz kechdi va xavotir/depressiya xavfi ortdi." }
+      e1: { end: true, result: "good", text: "Malika özini xavfsiz his qildi, psixolog va ota-onasi bilan birga qöllab-quvvatlandi. Uyqusi va öziga işonçi tiklandi." },
+      e2: { end: true, result: "ok", text: "Jismoniy belgi yumşadi, lekin kiberbulling va ruhiy bosim davom etdi." },
+      e3: { end: true, result: "bad", text: "Malika özini yolğiz his qilib yordamdan voz keçdi va xavotir/depressiya xavfi ortdi." }
     }
   },
   {
     id: "orta_kattalik_stress",
-    title: "O‘rta kattalikda parvarish yuki va stress",
-    stage: "A5 · O‘rta kattalik (46–65 yosh)",
-    level: "O‘rta",
-    intro: "53 yoshli Dilnoza opa ham to‘liq stavkada ishlaydi, ham insult o‘tkazgan keksa onasini parvarish qiladi. Qabulda qon bosimi 155/95, uyqusizlik va issiq quyilishlaridan shikoyat qildi.",
+    title: "Örta kattalikda parvariş yuki va stress",
+    stage: "A5 · Örta kattalik (46–65 yoş)",
+    level: "Örta",
+    intro: "53 yoşli Dilnoza opa ham töliq stavkada işlaydi, ham insult ötkazgan keksa onasini parvariş qiladi. Qabulda qon bosimi 155/95, uyqusizlik va issiq quyilişlaridan şikoyat qildi.",
     start: "n1",
     nodes: {
       n1: {
-        text: "Dilnoza opa: «O‘zimga vaqtim yo‘q, ovqatni yo‘l-yo‘lakay yeyman, kechalari 4–5 soat uxlayman. Menopauza ham boshlandi shekilli» deydi.",
+        text: "Dilnoza opa: «Özimga vaqtim yöq, ovqatni yöl-yölakay yeyman, keçalari 4–5 soat uxlayman. Menopauza ham boşlandi şekilli» deydi.",
         opts: [
-          { t: "Shifokor ko‘rigi (qon bosimi va menopauza bahosi) hamda stress, uyqu, ovqatlanish va oilaviy parvarish yukini kamaytirish bo‘yicha yaxlit reja tuzish", next: "n2", ok: true, fb: "To‘g‘ri! O‘rta kattalikda jismoniy (menopauza, AB) va hissiy/ijtimoiy (parvarish yuki) omillar birga baholanadi." },
-          { t: "«Bu yoshda hamma shunday bo‘ladi, chidash kerak» deb hech qanday tavsiya bermaslik", next: "e3", ok: false, fb: "Nazoratsiz gipertoniya va surunkali stress yurak-qon tomir asoratlariga olib keladi." },
-          { t: "Faqat qon bosimini o‘lchab, turmush tarzi va parvarish yuki haqida so‘ramaslik", next: "e2", ok: false, fb: "Sababiy omillar (uyqu, stress, ovqatlanish) e’tibordan chetda qoladi." }
+          { t: "Şifokor körigi (qon bosimi va menopauza bahosi) hamda stress, uyqu, ovqatlaniş va oilaviy parvariş yukini kamaytiriş böyiça yaxlit reja tuziş", next: "n2", ok: true, fb: "Töğri! Örta kattalikda jismoniy (menopauza, AB) va hissiy/ijtimoiy (parvariş yuki) omillar birga baholanadi." },
+          { t: "«Bu yoşda hamma şunday böladi, çidaş kerak» deb heç qanday tavsiya bermaslik", next: "e3", ok: false, fb: "Nazoratsiz gipertoniya va surunkali stress yurak-qon tomir asoratlariga olib keladi." },
+          { t: "Faqat qon bosimini ölçab, turmuş tarzi va parvariş yuki haqida söramaslik", next: "e2", ok: false, fb: "Sababiy omillar (uyqu, stress, ovqatlaniş) eʼtibordan çetda qoladi." }
         ]
       },
       n2: {
-        text: "Parvarish qiluvchi oila a’zosi sifatida Dilnoza opaning farovonligini qanday qo‘llab-quvvatlash mumkin?",
+        text: "Parvariş qiluvçi oila aʼzosi sifatida Dilnoza opaning farovonligini qanday qöllab-quvvatlaş mumkin?",
         opts: [
-          { t: "Ijtimoiy parvarish xizmatlari, oila a’zolari bilan navbatchilikni bo‘lishish, haftasiga 150 daqiqa yengil yurish va muntazam skriningni tavsiya etish", next: "e1", ok: true, fb: "To‘g‘ri. Parvarish qiluvchining o‘zi ham qo‘llab-quvvatlanishi shart." },
-          { t: "Onasini parvarish qilishni to‘xtatib, ishdan bo‘shashga majburlash", next: "e2", ok: false, fb: "Shaxsga yo‘naltirilgan yondashuvda qarorni bemor bilan birga, muvozanatli yechimlar asosida tanlash kerak." }
+          { t: "Ijtimoiy parvariş xizmatlari, oila aʼzolari bilan navbatçilikni bölişiş, haftasiga 150 daqiqa yengil yuriş va muntazam skriningni tavsiya etiş", next: "e1", ok: true, fb: "Töğri. Parvariş qiluvçining özi ham qöllab-quvvatlanişi şart." },
+          { t: "Onasini parvariş qilişni töxtatib, işdan böşaşga majburlaş", next: "e2", ok: false, fb: "Şaxsga yönaltirilgan yondaşuvda qarorni bemor bilan birga, muvozanatli yeçimlar asosida tanlaş kerak." }
         ]
       },
-      e1: { end: true, result: "good", text: "Dilnoza opaning qon bosimi nazoratga olindi, menopauza bo‘yicha shifokor maslahati va ijtimoiy yordam orqali farovonligi tiklandi." },
-      e2: { end: true, result: "ok", text: "Qisman yordam ko‘rsatildi, lekin surunkali stress omillari to‘liq hal qilinmadi." },
-      e3: { end: true, result: "bad", text: "Gipertoniya va charchash kuchayib, gipertonik kriz xavfi ortdi." }
+      e1: { end: true, result: "good", text: "Dilnoza opaning qon bosimi nazoratga olindi, menopauza böyiça şifokor maslahati va ijtimoiy yordam orqali farovonligi tiklandi." },
+      e2: { end: true, result: "ok", text: "Qisman yordam körsatildi, lekin surunkali stress omillari töliq hal qilinmadi." },
+      e3: { end: true, result: "bad", text: "Gipertoniya va çarçaş kuçayib, gipertonik kriz xavfi ortdi." }
     }
   },
   {
     id: "keksalik_harakat",
-    title: "Keksa yoshda harakatlanish va yolg‘izlik",
-    stage: "A6 · Keksalik (65+ yosh)",
-    level: "O‘rta",
-    intro: "76 yoshli Karim bobo yolg‘iz yashaydi. Yaqinda uyda sirpanib yiqilib tushgan, shundan beri tashqariga chiqishdan qo‘rqadi va do‘stlari bilan ko‘rishmay qo‘ygan.",
+    title: "Keksa yoşda harakatlaniş va yolğizlik",
+    stage: "A6 · Keksalik (65+ yoş)",
+    level: "Örta",
+    intro: "76 yoşli Karim bobo yolğiz yaşaydi. Yaqinda uyda sirpanib yiqilib tuşgan, şundan beri taşqariga çiqişdan qörqadi va döstlari bilan körişmay qöygan.",
     start: "n1",
     nodes: {
       n1: {
-        text: "Bobo bo‘g‘imlarida og‘riq (artrit) va suyak zaifligi (osteoporoz) borligini, do‘konga borishga qiynalayotganini aytadi. Kayfiyati tushkun.",
+        text: "Bobo böğimlarida oğriq (artrit) va suyak zaifligi (osteoporoz) borligini, dökonga borişga qiynalayotganini aytadi. Kayfiyati tuşkun.",
         opts: [
-          { t: "Uy xavfsizligini baholash (tutqichlar, yorug‘lik, sirpanmaydigan gilam), fizioterapevt va ijtimoiy ishchini jalb etish hamda boboning o‘z xohishlarini tinglash", next: "n2", ok: true, fb: "To‘g‘ri! Jismoniy xavfsizlik + mustaqillikni saqlash + ijtimoiy aloqa birgalikda hal qilinadi." },
-          { t: "Yiqilmasligi uchun boboga umuman o‘rnidan turmaslikni aytish", next: "e3", ok: false, fb: "Harakatsizlik mushak va suyak zaifligini hamda depressiyani tezlashtiradi." },
-          { t: "Faqat og‘riq qoldiruvchi tabletka yozib berish bilan cheklanish", next: "e2", ok: false, fb: "Uy xavfsizligi va ijtimoiy izolyatsiya muammosi hal bo‘lmaydi." }
+          { t: "Uy xavfsizligini baholaş (tutqiçlar, yoruğlik, sirpanmaydigan gilam), fizioterapevt va ijtimoiy işçini jalb etiş hamda boboning öz xohişlarini tinglaş", next: "n2", ok: true, fb: "Töğri! Jismoniy xavfsizlik + mustaqillikni saqlaş + ijtimoiy aloqa birgalikda hal qilinadi." },
+          { t: "Yiqilmasligi uçun boboga umuman örnidan turmaslikni aytiş", next: "e3", ok: false, fb: "Harakatsizlik muşak va suyak zaifligini hamda depressiyani tezlaştiradi." },
+          { t: "Faqat oğriq qoldiruvçi tabletka yozib beriş bilan çeklaniş", next: "e2", ok: false, fb: "Uy xavfsizligi va ijtimoiy izolyatsiya muammosi hal bölmaydi." }
         ]
       },
       n2: {
-        text: "Yolg‘izlik va ijtimoiy izolyatsiyani kamaytirish uchun qaysi qadam eng foydali?",
+        text: "Yolğizlik va ijtimoiy izolyatsiyani kamaytiriş uçun qaysi qadam eng foydali?",
         opts: [
-          { t: "Boboning qiziqishiga mos mahalla/keksalar klubi, qo‘shnilar va oila bilan muntazam uchrashuvlar hamda xavfsiz yurish rejasini birga tuzish", next: "e1", ok: true, fb: "A’lo! Faol qarish va shaxsga yo‘naltirilgan reja ruhiy hamda jismoniy salomatlikni yaxshilaydi." },
-          { t: "Bobo bilan maslahatlashmasdan uni darhol qariyalar uyiga joylashtirish", next: "e3", ok: false, fb: "Shaxsning avtonomiyasi va mustaqillik istagi hurmat qilinishi shart." }
+          { t: "Boboning qiziqişiga mos mahalla/keksalar klubi, qöşnilar va oila bilan muntazam uçraşuvlar hamda xavfsiz yuriş rejasini birga tuziş", next: "e1", ok: true, fb: "Aʼlo! Faol qariş va şaxsga yönaltirilgan reja ruhiy hamda jismoniy salomatlikni yaxşilaydi." },
+          { t: "Bobo bilan maslahatlaşmasdan uni darhol qariyalar uyiga joylaştiriş", next: "e3", ok: false, fb: "Şaxsning avtonomiyasi va mustaqillik istagi hurmat qilinişi şart." }
         ]
       },
-      e1: { end: true, result: "good", text: "Karim bobo uyida xavfsiz moslamalar va fizioterapiya yordamida ishonch bilan yura boshladi, ijtimoiy aloqalari tiklandi." },
-      e2: { end: true, result: "ok", text: "Og‘riq kamaydi, ammo yiqilish qo‘rquvi va yolg‘izlik saqlanib qoldi." },
-      e3: { end: true, result: "bad", text: "Bobo mustaqilligini yo‘qotganini his qilib, jismoniy va ruhiy holati keskin yomonlashdi." }
+      e1: { end: true, result: "good", text: "Karim bobo uyida xavfsiz moslamalar va fizioterapiya yordamida işonç bilan yura boşladi, ijtimoiy aloqalari tiklandi." },
+      e2: { end: true, result: "ok", text: "Oğriq kamaydi, ammo yiqiliş qörquvi va yolğizlik saqlanib qoldi." },
+      e3: { end: true, result: "bad", text: "Bobo mustaqilligini yöqotganini his qilib, jismoniy va ruhiy holati keskin yomonlaşdi." }
     }
   },
   {
     id: "genetik_omil",
-    title: "Genetik holat va atrof-muhit o‘zaro ta’siri",
-    stage: "B1/B4 · Omillar o‘zaro ta’siri",
+    title: "Genetik holat va atrof-muhit özaro taʼsiri",
+    stage: "B1/B4 · Omillar özaro taʼsiri",
     level: "Qiyin",
-    intro: "9 yoshli Sardorda kistoz fibroz (irsiy kasallik) tashxisi bor. Oila kam daromadli, uyi biroz zax va ota-onasi dori-darmon hamda parhezni boshqarishda qiynalmoqda.",
+    intro: "9 yoşli Sardorda kistoz fibroz (irsiy kasallik) taşxisi bor. Oila kam daromadli, uyi biroz zax va ota-onasi dori-darmon hamda parhezni boşqarişda qiynalmoqda.",
     start: "n1",
     nodes: {
       n1: {
-        text: "Bu vaziyatda Sardorning rivojlanishiga qaysi omillar birgalikda ta’sir qilmoqda?",
+        text: "Bu vaziyatda Sardorning rivojlanişiga qaysi omillar birgalikda taʼsir qilmoqda?",
         opts: [
-          { t: "Genetik omil (kistoz fibroz) + atrof-muhit (zax uy-joy nafas yo‘llarini og‘irlashtiradi) + ijtimoiy-iqtisodiy omil (daromad va xizmatlardan foydalanish)", next: "n2", ok: true, fb: "To‘g‘ri! B o‘quv maqsadida bir nechta omillarning o‘zaro ta’sirini ko‘ra bilish eng muhim ko‘nikma." },
-          { t: "Faqat genetik omil; uy sharoiti va daromadning hech qanday ta’siri yo‘q", next: "e3", ok: false, fb: "Zax va mog‘orli havo kistoz fibrozda o‘pka infeksiyalarini keskin ko‘paytiradi." },
-          { t: "Faqat bolaning o‘z turmush tarzi aybdor", next: "e3", ok: false, fb: "Kistoz fibroz — tug‘ma genetik kasallik, bola bunga aybdor emas." }
+          { t: "Genetik omil (kistoz fibroz) + atrof-muhit (zax uy-joy nafas yöllarini oğirlaştiradi) + ijtimoiy-iqtisodiy omil (daromad va xizmatlardan foydalaniş)", next: "n2", ok: true, fb: "Töğri! B öquv maqsadida bir neçta omillarning özaro taʼsirini köra biliş eng muhim könikma." },
+          { t: "Faqat genetik omil; uy şaroiti va daromadning heç qanday taʼsiri yöq", next: "e3", ok: false, fb: "Zax va moğorli havo kistoz fibrozda öpka infeksiyalarini keskin köpaytiradi." },
+          { t: "Faqat bolaning öz turmuş tarzi aybdor", next: "e3", ok: false, fb: "Kistoz fibroz — tuğma genetik kasallik, bola bunga aybdor emas." }
         ]
       },
       n2: {
-        text: "Sardor va uning oilasini qo‘llab-quvvatlash uchun qanday yondashuv eng to‘g‘ri?",
+        text: "Sardor va uning oilasini qöllab-quvvatlaş uçun qanday yondaşuv eng töğri?",
         opts: [
-          { t: "Pulmonolog, fizioterapevt (nafas gimnastikasi), dietolog (yuqori kaloriyali ovqat) va ijtimoiy ishchini (uy-joy va imtiyozli dorilar) birgalikda jalb qilish", next: "e1", ok: true, fb: "A’lo! Genetik kasallikni o‘zgartirib bo‘lmasa-da, muhit va parvarishni yaxshilash hayot sifatini keskin oshiradi." },
-          { t: "Sardorni maktabga borishdan butunlay chetlatish", next: "e2", ok: false, fb: "Ta’lim va ijtimoiy rivojlanishni xavfsiz sharoitda davom ettirish muhim." }
+          { t: "Pulmonolog, fizioterapevt (nafas gimnastikasi), dietolog (yuqori kaloriyali ovqat) va ijtimoiy işçini (uy-joy va imtiyozli dorilar) birgalikda jalb qiliş", next: "e1", ok: true, fb: "Aʼlo! Genetik kasallikni özgartirib bölmasa-da, muhit va parvarişni yaxşilaş hayot sifatini keskin oşiradi." },
+          { t: "Sardorni maktabga borişdan butunlay çetlatiş", next: "e2", ok: false, fb: "Taʼlim va ijtimoiy rivojlanişni xavfsiz şaroitda davom ettiriş muhim." }
         ]
       },
-      e1: { end: true, result: "good", text: "Kompleks tibbiy va ijtimoiy qo‘llab-quvvatlash tufayli Sardorning o‘pka infeksiyalari kamaydi va maktabda muvaffaqiyatli o‘qishda davom etdi." },
-      e2: { end: true, result: "ok", text: "Tibbiy nazorat bor, lekin bolaning intellektual va ijtimoiy rivojlanishi cheklanib qoldi." },
-      e3: { end: true, result: "bad", text: "Atrof-muhit va ijtimoiy omillar e’tiborsiz qolgani uchun kasallik tez-tez zo‘rayib bordi." }
+      e1: { end: true, result: "good", text: "Kompleks tibbiy va ijtimoiy qöllab-quvvatlaş tufayli Sardorning öpka infeksiyalari kamaydi va maktabda muvaffaqiyatli öqişda davom etdi." },
+      e2: { end: true, result: "ok", text: "Tibbiy nazorat bor, lekin bolaning intellektual va ijtimoiy rivojlanişi çeklanib qoldi." },
+      e3: { end: true, result: "bad", text: "Atrof-muhit va ijtimoiy omillar eʼtiborsiz qolgani uçun kasallik tez-tez zörayib bordi." }
     }
   },
   {
     id: "mdt_parvarish",
-    title: "Ko‘p tarmoqli jamoa (MDT) yig‘ilishi",
-    stage: "C3/C4 · Shaxsga yo‘naltirilgan parvarish",
+    title: "Köp tarmoqli jamoa (MDT) yiğilişi",
+    stage: "C3/C4 · Şaxsga yönaltirilgan parvariş",
     level: "Qiyin",
-    intro: "68 yoshli Rustam aka yengil insultdan keyin uyiga qaytishga tayyorlanmoqda. Unda o‘ng qo‘lda kuchsizlik, nutqda biroz qiynalish va 2-tur qandli diabet bor.",
+    intro: "68 yoşli Rustam aka yengil insultdan keyin uyiga qaytişga tayyorlanmoqda. Unda öng qölda kuçsizlik, nutqda biroz qiynaliş va 2-tur qandli diabet bor.",
     start: "n1",
     nodes: {
       n1: {
-        text: "MDT yig‘ilishida parvarish rejasini tuzishda kimlar qatnashishi va markazda kim turishi kerak?",
+        text: "MDT yiğilişida parvariş rejasini tuzişda kimlar qatnaşişi va markazda kim turişi kerak?",
         opts: [
-          { t: "Markazda Rustam aka va uning oilasi; jamoada shifokor, hamshira, fizioterapevt, logoped, dietolog va ijtimoiy ishchi", next: "n2", ok: true, fb: "To‘g‘ri! Shaxsga yo‘naltirilgan parvarishda bemorning o‘zi qaror qabul qilishda faol ishtirok etadi." },
-          { t: "Faqat shifokor bir o‘zi yopiq qaror qabul qiladi, bemordan so‘rash shart emas", next: "e3", ok: false, fb: "Bu shaxsga yo‘naltirilgan parvarish tamoyiliga zid." },
-          { t: "Faqat hamshira va qo‘shnilar", next: "e2", ok: false, fb: "Insult va diabetda fizioterapevt, logoped va dietolog yordami juda muhim." }
+          { t: "Markazda Rustam aka va uning oilasi; jamoada şifokor, hamşira, fizioterapevt, logoped, dietolog va ijtimoiy işçi", next: "n2", ok: true, fb: "Töğri! Şaxsga yönaltirilgan parvarişda bemorning özi qaror qabul qilişda faol iştirok etadi." },
+          { t: "Faqat şifokor bir özi yopiq qaror qabul qiladi, bemordan söraş şart emas", next: "e3", ok: false, fb: "Bu şaxsga yönaltirilgan parvariş tamoyiliga zid." },
+          { t: "Faqat hamşira va qöşnilar", next: "e2", ok: false, fb: "Insult va diabetda fizioterapevt, logoped va dietolog yordami juda muhim." }
         ]
       },
       n2: {
-        text: "MDT a’zolari o‘rtasida axborot almashinuvi yomon bo‘lsa nima sodir bo‘lishi mumkin va uni qanday oldini olamiz?",
+        text: "MDT aʼzolari örtasida axborot almaşinuvi yomon bölsa nima sodir bölişi mumkin va uni qanday oldini olamiz?",
         opts: [
-          { t: "Qarama-qarshi tavsiyalar va dori xatolari yuz berishi mumkin; yechim — yagona parvarish rejasi, muntazam MDT yig‘ilishlari va aniq hujjatlashtirish", next: "e1", ok: true, fb: "A’lo! Muvofiqlashtirilgan muloqot xavfsizlik va parvarish sifatini ta’minlaydi." },
-          { t: "Har bir mutaxassis boshqalarga aytmasdan alohida daftar yuritishi kerak", next: "e3", ok: false, fb: "Alohida va yopiq yozuvlar takrorlanish va xavfli xatolarga olib keladi." }
+          { t: "Qarama-qarşi tavsiyalar va dori xatolari yuz berişi mumkin; yeçim — yagona parvariş rejasi, muntazam MDT yiğilişlari va aniq hujjatlaştiriş", next: "e1", ok: true, fb: "Aʼlo! Muvofiqlaştirilgan muloqot xavfsizlik va parvariş sifatini taʼminlaydi." },
+          { t: "Har bir mutaxassis boşqalarga aytmasdan alohida daftar yuritişi kerak", next: "e3", ok: false, fb: "Alohida va yopiq yozuvlar takrorlaniş va xavfli xatolarga olib keladi." }
         ]
       },
-      e1: { end: true, result: "good", text: "Rustam aka o‘z maqsadlariga (mustaqil choy ichish va bog‘da yurish) moslashtirilgan MDT reja asosida tez tiklandi." },
-      e2: { end: true, result: "ok", text: "Bemor uyga qaytdi, ammo ayrim mutaxassislar jalb qilinmagani uchun tiklanish sekin kechdi." },
-      e3: { end: true, result: "bad", text: "Muvofiqlashtirish yetishmagani va bemor fikri inobatga olinmagani uchun qayta kasalxonaga yotish xavfi yuzaga keldi." }
+      e1: { end: true, result: "good", text: "Rustam aka öz maqsadlariga (mustaqil çoy içiş va boğda yuriş) moslaştirilgan MDT reja asosida tez tiklandi." },
+      e2: { end: true, result: "ok", text: "Bemor uyga qaytdi, ammo ayrim mutaxassislar jalb qilinmagani uçun tiklaniş sekin keçdi." },
+      e3: { end: true, result: "bad", text: "Muvofiqlaştiriş yetişmagani va bemor fikri inobatga olinmagani uçun qayta kasalxonaga yotiş xavfi yuzaga keldi." }
     }
   }
 ];
