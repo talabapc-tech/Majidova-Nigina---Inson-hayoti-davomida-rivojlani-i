@@ -1,0 +1,29 @@
+"1-modul: Inson hayoti davomida rivojlanishi" - Raqamli ta'lim resursi (RTR)
+Muassasa: Shahrisabz Abu Ali ibn Sino nomidagi jamoat salomatligi texnikumi
+Dastur: Pearson BTEC (60 soat, 20 dars, har biri 3 soat)
+
+KOMPYUTERDA ISHGA TUSHIRISH
+1. Butun "Inson-Rivojlanishi-RTR" papkasini fleshka yoki kompyuterga ko'chiring.
+2. "index.html" faylini Google Chrome, Microsoft Edge yoki Firefox brauzerida oching.
+3. Internet talab qilinmaydi.
+
+TELEFONDA ISHGA TUSHIRISH
+1. ZIP faylni telefonga yuklab oling va fayl menejerida arxivdan chiqaring.
+2. Papkadagi "index.html" faylini brauzerda oching.
+Sayt internetda (Vercel) joylangan bo'lsa, brauzer menyusidan "Ilovani o'rnatish" tanlansa,
+telefonga ilova sifatida o'rnatiladi.
+
+PASTKI PANEL
+- Mavzular: 20 ta dars (A, B, C o'quv maqsadlari bo'yicha).
+- Bosqichlar: 6 ta hayot bosqichi va PIES (jismoniy, intellektual, hissiy, ijtimoiy) ma'lumotnomasi.
+- Testlar: mavzu testlari, yakuniy test (30 savol), imtihon rejimi (40 daqiqa).
+- Asboblar: PIES/omillar tahlilchisi, JSST kalkulyatori, 6 ta vaziyatli simulyator,
+  rivojlanish o'yini, imtihon, chop etiladigan blanklar, lug'at.
+- Natijalar: o'rganilgan mavzular, test natijalari, ko'rinish (yorug'/qorong'i).
+
+TARKIBI
+index.html, manifest.webmanifest, sw.js, vercel.json
+assets/app.css, app.js, tools.js, data.js, stages.js, scenarios.js
+assets/topics/   - 20 ta dars kontenti (u01 ... u20)
+assets/posters/  - 20 ta vektor SVG plakat (p01 ... p20)
+assets/docs/     - 20 ta Word (.docx) va 20 ta PowerPoint (.pptx) fayllari
