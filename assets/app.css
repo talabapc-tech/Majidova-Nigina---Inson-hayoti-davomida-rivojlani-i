@@ -277,7 +277,7 @@ svg .dv{stroke:var(--div);stroke-width:1.5;fill:none}
 
 /* Bottom nav (mobil — o'zgarishsiz) */
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:var(--card);padding:8px 6px calc(8px + var(--safe-b));box-shadow:0 -1px 0 var(--div)}
-.bnav-brand,.bnav-foot{display:none}
+.bnav-brand,.bnav-foot,.sb-tog{display:none}
 .bnav-links{display:flex;justify-content:space-around;width:100%}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--text2)}
 .bnav a i{display:grid;place-items:center;width:58px;height:32px;border-radius:999px;transition:background .2s}
@@ -310,13 +310,17 @@ svg .dv{stroke:var(--div);stroke-width:1.5;fill:none}
 /* DESKTOP DIZAYN TIZIMI (>= 960px) — mobil (<960px) tegilmaydi */
 @media (min-width:960px){
   :root{--r:18px;--r-sm:14px}
-  body{padding-left:264px}
-  .bnav{left:0;top:0;bottom:0;right:auto;width:264px;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:20px 14px 16px;box-shadow:none;border-right:1px solid var(--div);background:var(--card)}
-  .bnav-brand{display:flex;align-items:center;gap:12px;padding:4px 10px 20px;margin-bottom:10px;border-bottom:1px solid var(--div)}
+  body{padding-left:264px;transition:padding-left .22s ease}
+  .bnav{left:0;top:0;bottom:0;right:auto;width:264px;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:20px 14px 16px;box-shadow:none;border-right:1px solid var(--div);background:var(--card);transition:width .22s ease,padding .22s ease}
+  .bnav-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px;margin-bottom:10px;border-bottom:1px solid var(--div)}
+  .bnav-btxt{flex:1;min-width:0}
+  .sb-tog{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:1px solid var(--div);background:var(--card2);color:var(--text2);cursor:pointer;flex:none;transition:background .15s,color .15s}
+  .sb-tog:hover{background:var(--fill2);color:var(--text)}
+  .sb-tog svg{width:16px;height:16px;transition:transform .22s ease}
   .bnav-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2DD4BF,#0D9488 60%,#0F766E);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(13,148,136,.28)}
   .bnav-logo svg{width:22px;height:22px;stroke-width:2.2}
-  .bnav-brand b{display:block;font-size:16px;line-height:1.2;color:var(--text)}
-  .bnav-brand small{display:block;font-size:12px;color:var(--text2);margin-top:2px}
+  .bnav-brand b{display:block;font-size:15px;line-height:1.2;color:var(--text)}
+  .bnav-brand small{display:block;font-size:11.5px;color:var(--text2);margin-top:2px}
   .bnav-links{flex-direction:column;gap:4px;justify-content:flex-start}
   .bnav a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:12px;transition:background .15s,color .15s}
   .bnav a i{width:24px;height:24px;border-radius:8px;background:none}
@@ -327,7 +331,15 @@ svg .dv{stroke:var(--div);stroke-width:1.5;fill:none}
   .bnav-foot{display:block;margin-top:auto;padding:14px 12px 2px;border-top:1px solid var(--div);font-size:13px;font-weight:600;color:var(--text2)}
   .bnav-foot small{display:block;font-weight:500;font-size:12px;color:var(--text3);margin-top:2px}
 
-  .toolbar{left:264px;right:0;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--div);box-shadow:none}
+  .toolbar{left:264px;right:0;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--div);box-shadow:none;transition:left .22s ease}
+
+  :root[data-sb="mini"] body{padding-left:76px}
+  :root[data-sb="mini"] .toolbar{left:76px}
+  :root[data-sb="mini"] .bnav{width:76px;padding:18px 10px 16px}
+  :root[data-sb="mini"] .bnav-brand{flex-direction:column;gap:10px;padding:2px 0 14px}
+  :root[data-sb="mini"] .bnav-btxt,:root[data-sb="mini"] .bnav a span,:root[data-sb="mini"] .bnav-foot{display:none}
+  :root[data-sb="mini"] .bnav a{justify-content:center;padding:11px;gap:0}
+  :root[data-sb="mini"] .sb-tog svg{transform:rotate(180deg)}
   .toolbar.raised{box-shadow:none}
   .toolbar-in{max-width:1180px;height:58px;padding:0 32px}
   .tb-title{opacity:1;transform:none;font-size:17px;padding-left:4px}
