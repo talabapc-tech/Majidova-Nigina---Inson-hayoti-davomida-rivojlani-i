@@ -7,7 +7,7 @@
   var tbBack = document.getElementById('tbBack');
   var tbTitle = document.getElementById('tbTitle');
   var tbRight = document.getElementById('tbRight');
-  var V = '?v=1';
+  var V = '?v=2';
 
   /* ---------- Yordamchilar ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -64,6 +64,81 @@
 
   function applyTheme() { document.documentElement.setAttribute('data-theme', get('theme', 'auto')); }
   applyTheme();
+  var FS_MAP = { sm: 0.9, md: 1, lg: 1.12, xl: 1.24 };
+  function applyFs() { document.documentElement.style.setProperty('--fs', String(FS_MAP[get('fs', 'md')] || 1)); }
+  applyFs();
+
+  /* ---------- Alifbo almashtirish (Yangi ↔ An'anaviy eski lotin) ---------- */
+  function toOldUz(s) {
+    if (!s) return s;
+    return s.replace(/[şçöğŞÇÖĞ]/g, function (ch, idx, str) {
+      if (ch === 'ş') return 'sh';
+      if (ch === 'ç') return 'ch';
+      if (ch === 'ö') return 'oʻ';
+      if (ch === 'ğ') return 'gʻ';
+      if (ch === 'Ö') return 'Oʻ';
+      if (ch === 'Ğ') return 'Gʻ';
+      var prev = idx > 0 ? str.charAt(idx - 1) : '';
+      var next = idx + 1 < str.length ? str.charAt(idx + 1) : '';
+      var up = function (c) { return /[A-ZÖĞŞÇ]/.test(c); };
+      var lo = function (c) { return /[a-zöğşç]/.test(c); };
+      var caps = up(next) || (up(prev) && !lo(next));
+      if (ch === 'Ş') return caps ? 'SH' : 'Sh';
+      if (ch === 'Ç') return caps ? 'CH' : 'Ch';
+      return ch;
+    });
+  }
+  var alphaBusy = false;
+  function hasNoConv(node) {
+    var p = node && node.nodeType === 1 ? node : node && node.parentNode;
+    while (p && p.nodeType === 1) {
+      if (p.hasAttribute('data-no-conv') || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return true;
+      p = p.parentNode;
+    }
+    return false;
+  }
+  function convertTree(root) {
+    if (!root || get('alpha', 'new') !== 'old' || alphaBusy) return;
+    alphaBusy = true;
+    try {
+      if (root.nodeType === 3) {
+        if (!hasNoConv(root)) { var nv = toOldUz(root.nodeValue); if (nv !== root.nodeValue) root.nodeValue = nv; }
+      } else if (root.nodeType === 1) {
+        var walk = function (el) {
+          if (el.nodeType === 3) {
+            var nv = toOldUz(el.nodeValue); if (nv !== el.nodeValue) el.nodeValue = nv;
+            return;
+          }
+          if (el.nodeType !== 1 || el.hasAttribute('data-no-conv') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+          ['placeholder', 'aria-label', 'title'].forEach(function (at) {
+            var v = el.getAttribute(at);
+            if (v) { var nv = toOldUz(v); if (nv !== v) el.setAttribute(at, nv); }
+          });
+          for (var c = el.firstChild; c; c = c.nextSibling) walk(c);
+        };
+        walk(root);
+      }
+    } finally { alphaBusy = false; }
+  }
+  var origDocTitle = document.title;
+  $$('#bnav a span, #bnav .bnav-brand b, #bnav .bnav-brand small, #bnav .bnav-foot, [data-uz-t]').forEach(function (el) { el.setAttribute('data-uz', el.textContent); });
+  $$('#viewer button[aria-label], #tbBack').forEach(function (el) { el.setAttribute('data-uz-al', el.getAttribute('aria-label') || ''); });
+  function syncStaticAlpha() {
+    var old = get('alpha', 'new') === 'old';
+    document.title = old ? toOldUz(origDocTitle) : origDocTitle;
+    $$('#bnav a span, #bnav .bnav-brand b, #bnav .bnav-brand small, #bnav .bnav-foot, [data-uz-t]').forEach(function (el) { var orig = el.getAttribute('data-uz'); if (orig != null) el.textContent = old ? toOldUz(orig) : orig; });
+    $$('#viewer button[aria-label], #tbBack').forEach(function (el) { var orig = el.getAttribute('data-uz-al'); if (orig) el.setAttribute('aria-label', old ? toOldUz(orig) : orig); });
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function (muts) {
+      if (get('alpha', 'new') !== 'old' || alphaBusy) return;
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') convertTree(m.target);
+        else if (m.addedNodes) { for (var i = 0; i < m.addedNodes.length; i++) convertTree(m.addedNodes[i]); }
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  syncStaticAlpha();
 
   /* ---------- Toolbar ---------- */
   function setBar(o) {
@@ -88,11 +163,13 @@
     view.classList.remove('anim'); void view.offsetWidth; view.classList.add('anim');
     window.scrollTo(0, 0);
     closeViewer();
+    closeDlg();
     if (h[0] === 't') return renderTopic(+h[1], h[2] || 'lec');
     if (h[0] === 'tests') return renderTests();
     if (h[0] === 'final') return renderFinal();
     if (h[0] === 'glossary') return renderGlossary();
     if (h[0] === 'profile') return renderProfile();
+    if (h[0] === 'settings') return renderSettings();
     if (window.IHR_ROUTES && window.IHR_ROUTES[h[0]]) return window.IHR_ROUTES[h[0]](h.slice(1));
     renderHome();
   }
@@ -107,12 +184,14 @@
     var readN = TOPICS.filter(isRead).length, pct = Math.round(readN / TOPICS.length * 100);
     var next = TOPICS.filter(function (t) { return !isRead(t); })[0];
     var html = '<div class="expanded center"><h1>' + esc(M.short) + '</h1><p>' + esc(M.subtitle) + '</p></div>';
+    html += '<div class="home-top">';
     html += '<div class="card profile" id="about" role="button" tabindex="0"><div class="avatar">' + esc(M.initials) + '</div><div class="grow"><b>' + esc(M.title) + '</b><div class="muted" style="font-size:14px">' + esc(M.org) + '</div></div>' + ic('info', 'chev') + '</div>';
     html += '<div class="stats">' + stat(M.hours.jami, 'Jami soat', 'c-teal') + stat(M.hours.darslar, 'Darslar', 'c-blue') + stat(M.hours.davomiylik, 'Soat / dars', 'c-purple') + stat(M.hours.maqsadlar, 'Öquv maqsadi', 'c-green') + '</div>';
-    html += '<div class="list"><a class="row" href="#/t/' + (next ? next.n : 1) + '"><div class="gauge sm c-green" style="--p:' + pct + '"><div><b>' + pct + '%</b></div></div><div class="grow"><div class="t">' + readN + ' / ' + TOPICS.length + ' dars örganildi</div><div class="s">' + (next ? 'Davom ettiriş: ' + next.n + '-dars' : 'Barça darslar örganildi') + '</div></div>' + ic('chev', 'chev') + '</a></div>';
+    html += '<div class="list home-prog"><a class="row" href="#/t/' + (next ? next.n : 1) + '"><div class="gauge sm c-green" style="--p:' + pct + '"><div><b>' + pct + '%</b></div></div><div class="grow"><div class="t">' + readN + ' / ' + TOPICS.length + ' dars örganildi</div><div class="s">' + (next ? 'Davom ettiriş: ' + next.n + '-dars' : 'Barça darslar örganildi') + '</div></div>' + ic('chev', 'chev') + '</a></div>';
+    html += '</div>';
     P.sections.forEach(function (s) {
       var ts = TOPICS.filter(function (t) { return t.sec === s; });
-      html += '<div class="list c-' + s.color + '"><div class="list-h"><span class="num">' + s.n + '</span><b>' + esc(s.title) + '</b></div>' + ts.map(topicRow).join('') + '</div>';
+      html += '<div class="list home-sec c-' + s.color + '"><div class="list-h"><span class="num">' + s.n + '</span><b>' + esc(s.title) + '</b></div><div class="sec-grid">' + ts.map(topicRow).join('') + '</div></div>';
     });
     html += '<div class="footer">' + esc(M.program) + '<br>' + esc(M.org) + ', ' + esc(M.region) + '<br>' + esc(M.year) + '</div>';
     view.innerHTML = html;
@@ -174,7 +253,7 @@
   function cardH(icon, title) { return '<h3><span class="dot">' + ic(icon) + '</span>' + title + '</h3>'; }
 
   function tabPoster(el, t, p) {
-    el.innerHTML = '<div class="scheme poster"><h3>' + rich(p.t) + '</h3><div class="svgbox" id="pbox" role="button" tabindex="0" aria-label="Kattalashtirish">' + p.svg + '</div></div>' +
+    el.innerHTML = '<div class="scheme poster"><h3>' + rich(p.t) + '</h3><div class="svgbox" id="pbox" role="button" tabindex="0" aria-label="Kattalaştiriş">' + p.svg + '</div></div>' +
       '<div class="btn-row"><button class="btn tonal" id="pPng">' + ic('download') + 'PNG yuklab oliş</button><button class="btn tonal" id="pPrint">' + ic('print') + 'Çop etiş</button></div>' +
       '<p class="muted" style="font-size:13px;margin:10px 8px 0">Plakatni kattalaştiriş uçun ustiga bosing. Çop etib, sinfda devorga osiş mumkin.</p>';
     $('#pbox', el).onclick = function () { openViewer(p.svg, plain(p.t), true); };
@@ -183,17 +262,19 @@
   }
 
   function tabLecture(el, t, d) {
-    var h = '<div class="card">' + cardH('star', 'Maşğulot maqsadi') + '<p>' + rich(d.goal) + '</p></div>';
+    var h = '<div class="lec-meta">';
+    h += '<div class="card">' + cardH('star', 'Maşğulot maqsadi') + '<p>' + rich(d.goal) + '</p></div>';
     if (d.plan) h += '<div class="card">' + cardH('doc', 'Dars rejasi') + '<ol>' + d.plan.map(function (p) { return '<li>' + rich(p) + '</li>'; }).join('') + '</ol></div>';
     if (d.know) h += '<div class="card">' + cardH('check', 'Talaba bilişi kerak') + '<ul>' + d.know.map(function (p) { return '<li>' + rich(p) + '</li>'; }).join('') + '</ul></div>';
     if (d.keywords) h += '<div class="card">' + cardH('abc', 'Kalit sözlar') + '<div class="tags">' + d.keywords.map(function (k) { return '<span class="tag">' + rich(k) + '</span>'; }).join('') + '</div></div>';
+    h += '</div><div class="lec-body">';
     (d.lecture || []).forEach(function (s) { h += '<article class="lec"><h2>' + rich(s.h) + '</h2>' + s.html + '</article>'; });
     if (d.activities && d.activities.length) h += '<div class="card c-purple">' + cardH('stages', 'Tavsiya etilgan dars faoliyatlari') + '<ul>' + d.activities.map(function (a) { return '<li>' + rich(a) + '</li>'; }).join('') + '</ul></div>';
     if (d.selfwork) h += '<div class="card c-green">' + cardH('person', 'Mustaqil iş') + '<p>' + rich(d.selfwork) + '</p></div>';
     var done = isRead(t);
-    h += '<div class="btn-row"><button class="btn ' + (done ? 'gray' : 'green') + '" id="readBtn">' + (done ? '✓ Örganilgan (bekor qiliş)' : 'Öqib çiqdim') + '</button></div>';
-    h += '<div class="btn-row"><button class="btn tonal" id="toTest">Bilimni sinaş: test</button></div>';
-    h += '<div class="card c-blue" style="margin-top:14px">' + cardH('download', 'Yuklab oliş (dars uçun)') + '<p class="muted" style="font-size:14px">Maʼruza matni va taqdimot fayllarini qurilmaga saqlang.</p><div class="btn-row"><a class="btn tonal" href="assets/docs/' + t.id + '.docx" download>Word: maʼruza</a><a class="btn tonal" href="assets/docs/' + t.id + '.pptx" download>PowerPoint</a></div></div>';
+    h += '<div class="lec-acts"><button class="btn ' + (done ? 'gray' : 'green') + '" id="readBtn">' + (done ? '✓ Örganilgan (bekor qiliş)' : 'Öqib çiqdim') + '</button>' +
+      '<button class="btn tonal" id="toTest">Bilimni sinaş: test</button></div>';
+    h += '<div class="card c-blue" style="margin-top:14px">' + cardH('download', 'Yuklab oliş (dars uçun)') + '<p class="muted" style="font-size:14px">Maʼruza matni va taqdimot fayllarini qurilmaga saqlang.</p><div class="btn-row"><a class="btn tonal" href="assets/docs/' + t.id + '.docx" download>Word: maʼruza</a><a class="btn tonal" href="assets/docs/' + t.id + '.pptx" download>PowerPoint</a></div></div></div>';
     el.innerHTML = h;
     $('#readBtn').onclick = function () { setRead(t, !isRead(t)); tabLecture(el, t, d); };
     $('#toTest').onclick = function () { $('.chip[data-tab="test"]').click(); };
@@ -210,7 +291,7 @@
   function prepQs(list, limit) {
     return shuffle(list).slice(0, limit || list.length).map(function (q) {
       var order = shuffle(q.o.map(function (_, i) { return i; }));
-      return { q: q.q, o: order.map(function (i) { return q.o[i]; }), a: order.indexOf(q.a) };
+      return { q: q.q, o: order.map(function (i) { return q.o[i]; }), a: order.indexOf(q.a), e: q.e || '' };
     });
   }
   function tabTest(el, t, d) {
@@ -222,6 +303,7 @@
   function grade(p) { return p >= 86 ? ['Aʼlo (Distinction)', 'green', 5] : p >= 71 ? ['Yaxşi (Merit)', 'blue', 4] : p >= 56 ? ['Qoniqarli (Pass)', 'orange', 3] : ['Mavzuni qayta örganing', 'red', 2]; }
   function runQuiz(el, make, onDone) {
     var qs = make(), i = 0, right = 0, wrong = [];
+    if (!qs || !qs.length) { el.innerHTML = '<div class="empty">Savollar topilmadi.</div>'; return; }
     function show() {
       if (i >= qs.length) return finish();
       var q = qs[i];
@@ -230,9 +312,16 @@
       $$('.opt', el).forEach(function (b) {
         b.onclick = function () {
           var k = +b.getAttribute('data-k');
-          if (k === q.a) right++; else wrong.push(q);
+          var ok = k === q.a;
+          if (ok) right++; else wrong.push(q);
           $$('.opt', el).forEach(function (x) { x.disabled = true; var kk = +x.getAttribute('data-k'); if (kk === q.a) x.classList.add('ok'); else if (kk === k) x.classList.add('bad'); });
-          $('#qnext', el).innerHTML = '<div class="btn-row"><button class="btn">' + (i + 1 < qs.length ? 'Keyingi savol' : 'Natijani köriş') + '</button></div>';
+          var fb = '';
+          if (!ok && get('exWrong', true)) {
+            fb = '<div class="explain bad"><b>✕ Notöğri. Töğri javob: ' + 'ABCD'[q.a] + ' — ' + rich(q.o[q.a]) + '</b>' + (q.e ? '<div style="margin-top:5px">' + rich(q.e) + '</div>' : '') + '</div>';
+          } else if (ok && get('exRight', false) && q.e) {
+            fb = '<div class="explain good"><b>✓ Töğri!</b><div style="margin-top:4px">' + rich(q.e) + '</div></div>';
+          }
+          $('#qnext', el).innerHTML = fb + '<div class="btn-row"><button class="btn">' + (i + 1 < qs.length ? 'Keyingi savol' : 'Natijani köriş') + '</button></div>';
           $('#qnext .btn', el).onclick = function () { i++; show(); };
         };
       });
@@ -243,7 +332,7 @@
       el.innerHTML = '<div class="card result c-' + g[1] + '"><div class="gauge" style="--p:' + p + '"><div><b>' + p + '%</b><span>' + right + ' / ' + qs.length + '</span></div></div><h2>' + g[0] + '</h2><p class="muted">Taxminiy baho: ' + g[2] + '</p>' +
         '<div class="btn-row"><button class="btn" id="again">Qayta topşiriş</button></div></div>' +
         (wrong.length ? '<div class="sub-h">Xatolar ustida işlaş</div><div class="list">' + wrong.map(function (q) {
-          return '<div class="row noicon" style="cursor:default"><div class="grow"><div class="t">' + rich(q.q) + '</div><div class="s" style="color:var(--green)">✓ ' + rich(q.o[q.a]) + '</div></div></div>';
+          return '<div class="row noicon" style="cursor:default"><div class="grow"><div class="t">' + rich(q.q) + '</div><div class="s" style="color:var(--green)">✓ ' + rich(q.o[q.a]) + '</div>' + (q.e ? '<div class="s" style="color:var(--text2);margin-top:4px">' + rich(q.e) + '</div>' : '') + '</div></div>';
         }).join('') + '</div>' : '');
       $('#again', el).onclick = function () { runQuiz(el, make, onDone); };
     }
@@ -262,6 +351,7 @@
     $('#fc').onclick = function () { flashcards(el, gl, function () { tabGlossary(el, t, d); }); };
   }
   function flashcards(el, list, back) {
+    if (!list || !list.length) { el.innerHTML = '<div class="empty">Kartoçkalar topilmadi.</div>'; return; }
     var arr = shuffle(list), i = 0;
     function show() {
       var g = arr[i];
@@ -443,7 +533,7 @@
         '<div class="result-box" id="hres"></div></div>';
       function calc() {
         var w = num($('#hw', el).value), h = num($('#hh', el).value) / 100;
-        if (!w || !h) return;
+        if (!(w > 0) || !(h > 0)) { $('#hres', el).innerHTML = '<b>—</b><small>Musbat qiymatlarni kiriting</small>'; return; }
         var bmi = w / (h * h);
         var cat = bmi < 18.5 ? 'Vazn yetişmovçiligi' : bmi < 25 ? 'Meʼyoriy vazn' : bmi < 30 ? 'Ortiqça vazn' : 'Semizlik';
         $('#hres', el).innerHTML = '<b>' + fmt(bmi, 1) + ' kg/m²</b><small>' + cat + ' · JSST meʼyori: 18,5–24,9 kg/m²</small>';
@@ -487,12 +577,18 @@
     var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : 0;
     var h = '<div class="expanded"><h1>Testlar</h1><p>Mavzu testlari, yakuniy sinov va imtihon</p></div>';
     h += '<div class="stats">' + stat(vals.length + '/' + TOPICS.length, 'Topşirilgan', 'c-teal') + stat(vals.length ? avg + '%' : '—', 'Örtaça ball', 'c-green') + stat(30, 'Imtihon savoli', 'c-purple') + stat('40 d', 'Vaqt', 'c-orange') + '</div>';
-    h += '<div class="list"><a class="row c-teal" href="#/final"><div class="ico">' + ic('shuffle') + '</div><div class="grow"><div class="t">Yakuniy aralaş test</div><div class="s">Barça 20 darsdan tasodifiy 30 savol</div></div>' + ic('chev', 'chev') + '</a>' +
-      '<a class="row c-purple" href="#/exam"><div class="ico">' + ic('clock') + '</div><div class="grow"><div class="t">Imtihon rejimi</div><div class="s">30 savol, 40 daqiqa, A/B/C bölimlar tahlili</div></div>' + ic('chev', 'chev') + '</a></div>';
-    h += '<div class="sub-h">Darslar böyiça testlar</div><div class="list">' + TOPICS.map(function (t) {
-      var sc = getScore(t);
-      return '<a class="row c-' + t.color + '" href="#/t/' + t.n + '/test"><div class="ico">' + t.n + '</div><div class="grow"><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.code) + '</div></div><span class="val">' + (sc != null ? sc + '%' : '—') + '</span>' + ic('chev', 'chev') + '</a>';
-    }).join('') + '</div>';
+    h += '<div class="desk-grid2">' +
+      '<div class="card c-teal">' + cardH('shuffle', 'Yakuniy aralaş test') + '<p class="muted">Barça 20 darsdan tasodifiy 30 ta savol.</p><div class="btn-row"><a class="btn" href="#/final">Boşlaş</a></div></div>' +
+      '<div class="card c-purple">' + cardH('clock', 'Imtihon rejimi') + '<p class="muted">30 savol, 40 daqiqa, A/B/C bölimlar tahlili.</p><div class="btn-row"><a class="btn" href="#/exam">Imtihonga ötiş</a></div></div>' +
+      '</div>';
+    P.sections.forEach(function (s) {
+      var ts = TOPICS.filter(function (t) { return t.sec === s; });
+      h += '<div class="list home-sec c-' + s.color + '"><div class="list-h"><span class="num">' + s.n + '</span><b>' + esc(s.title) + '</b></div><div class="sec-grid">' + ts.map(function (t) {
+        var sc = getScore(t);
+        return '<a class="row c-' + t.color + '" href="#/t/' + t.n + '/test"><div class="ico">' + t.n + '</div><div class="grow"><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.code) + '</div></div>' +
+          (sc != null ? '<div class="gauge sm c-' + grade(sc)[1] + '" style="--p:' + sc + '"><div><b>' + sc + '</b></div></div>' : '<span class="val">—</span>') + '</a>';
+      }).join('') + '</div></div>';
+    });
     view.innerHTML = h;
     onScroll();
   }
@@ -528,11 +624,14 @@
       var cnt = $('#gcnt'); if (cnt) cnt.textContent = all.length + ' ta atama · qidiruv va kartoçkalar';
       var el = $('#gbox'); if (!el) return;
       function drawList() {
-        el.innerHTML = '<label class="search">' + ic('search') + '<input id="gq" type="search" placeholder="Atama yoki ta’rif qidirish…" autocomplete="off"></label>' +
+        el.innerHTML = '<label class="search">' + ic('search') + '<input id="gq" type="search" placeholder="Atama yoki taʼrif qidiriş…" autocomplete="off"></label>' +
           '<div class="btn-row" style="margin:0 0 14px"><button class="btn tonal sm" id="gfc">' + ic('flip') + 'Kartoçkalar (' + all.length + ')</button></div><div id="glist"></div>';
         function filt() {
-          var q = uzNorm($('#gq', el).value.trim());
-          var res = q ? all.filter(function (g) { return uzNorm(g.t + ' ' + (g.l || '') + ' ' + g.d).indexOf(q) >= 0; }) : all;
+          var raw = $('#gq', el).value.trim().toLowerCase(), norm = uzNorm(raw);
+          var res = raw ? all.filter(function (g) {
+            var hay = (plain(g.t) + ' ' + plain(g.l || '') + ' ' + plain(g.d)).toLowerCase();
+            return hay.indexOf(raw) >= 0 || uzNorm(hay).indexOf(norm) >= 0;
+          }) : all;
           $('#glist', el).innerHTML = res.length ? '<div class="list">' + res.map(termRow).join('') + '</div>' : '<div class="empty">Heç narsa topilmadi.</div>';
         }
         $('#gq', el).oninput = filt;
@@ -547,24 +646,121 @@
     setTab('profile'); setBar({ title: 'Natijalar' });
     var readN = TOPICS.filter(isRead).length, pct = Math.round(readN / TOPICS.length * 100);
     var scores = get('score', {}), vals = Object.keys(scores).map(function (k) { return scores[k]; });
-    var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : 0;
-    var exams = get('exams', []), theme = get('theme', 'auto');
-    var h = '<div class="expanded"><h1>Natijalar</h1><p>Özlaştiriş körsatkiçlari va sozlamalar</p></div>';
-    h += '<div class="card result c-teal"><div class="gauge" style="--p:' + pct + '"><div><b>' + pct + '%</b><span>' + readN + ' / ' + TOPICS.length + ' dars</span></div></div><h2>Özlaştiriş</h2><p class="muted">Örtaça test natijasi: ' + (vals.length ? avg + '%' : 'hali yöq') + '</p></div>';
-    h += '<div class="card">' + cardH('star', 'Köriniş rejimi') + '<div class="btn-row">' +
-      [['auto', 'Avto'], ['light', 'Yoruğ'], ['dark', 'Qoronği']].map(function (x) {
-        return '<button class="btn sm ' + (theme === x[0] ? '' : 'tonal') + '" data-th="' + x[0] + '">' + x[1] + '</button>';
-      }).join('') + '</div></div>';
+    var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : null;
+    var fb = get('finalBest', null), exams = get('exams', []);
+    var h = '<div class="expanded center"><div class="gauge c-green" style="--p:' + pct + '"><div><b>' + pct + '</b><span>% örganildi</span></div></div><p>' + readN + ' / ' + TOPICS.length + ' dars</p></div>';
+    h += '<div class="stats" style="grid-template-columns:repeat(3,1fr)">' + stat(vals.length + '/' + TOPICS.length, 'Test topşirildi', 'c-blue') + stat(avg != null ? avg + '%' : '—', 'Örtaça ball', 'c-orange') + stat(fb != null ? fb + '%' : '—', 'Yakuniy test', 'c-purple') + '</div>';
+    h += '<div class="list"><a class="row c-teal" href="#/settings"><div class="ico">' + ic('gear') + '</div><div class="grow"><div class="t">Sozlamalar</div><div class="s">Alifbo, köriniş, matn ölçami, test izohlari</div></div>' + ic('chev', 'chev') + '</a></div>';
     if (exams.length) {
       h += '<div class="sub-h">Imtihon tarixi</div><div class="list">' + exams.slice(-5).reverse().map(function (e) {
         return '<div class="row noicon" style="cursor:default"><div class="grow"><div class="t">' + e.p + '% (' + e.ok + '/' + e.n + ') · Baho: ' + e.g + '</div><div class="s">' + esc(e.at) + '</div></div></div>';
       }).join('') + '</div>';
     }
-    h += '<div class="list"><button class="row c-red" id="rstAll"><div class="ico">' + ic('x') + '</div><div class="grow"><div class="t">Barça natijalarni tozalaş</div><div class="s">Öqilgan darslar va test ballari nolga tuşadi</div></div></button></div>';
+    h += '<div class="sub-h">Darslar böyiça özlaştiriş</div><div class="list"><div class="sec-grid">' + TOPICS.map(function (t) {
+      var s = getScore(t);
+      return '<a class="row c-' + t.color + '" href="#/t/' + t.n + '"><div class="ico">' + t.n + '</div><div class="grow"><div class="t">' + esc(t.title) + '</div><div class="s">' + (isRead(t) ? '<span style="color:var(--green)">✓ Örganilgan</span>' : 'Örganilmagan') + ' · Test: ' + (s != null ? s + '%' : '—') + '</div></div>' + ic('chev', 'chev') + '</a>';
+    }).join('') + '</div></div>';
+    h += '<p class="muted" style="font-size:13px;margin:0 8px">Natijalar faqat şu qurilmaning brauzerida saqlanadi.</p>';
     view.innerHTML = h;
-    $$('[data-th]', view).forEach(function (b) { b.onclick = function () { put('theme', b.getAttribute('data-th')); applyTheme(); renderProfile(); }; });
-    $('#rstAll').onclick = function () { if (confirm('Barça saqlangan natijalarni öçirasizmi?')) { ['read', 'score', 'exams', 'finalBest'].forEach(function (k) { localStorage.removeItem(LS + k); }); renderProfile(); } };
     onScroll();
+  }
+
+  /* ======================================================
+     SOZLAMALAR
+     ====================================================== */
+  function radioRow(attr, val, title, sub, active) {
+    return '<button class="row noicon" ' + attr + '="' + val + '"><div class="grow"><div class="t">' + title + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div><span class="radio-dot' + (active ? ' on' : '') + '"></span></button>';
+  }
+  function switchRow(id, title, sub, on) {
+    return '<button class="row noicon" id="' + id + '" role="switch" aria-checked="' + (!!on) + '"><div class="grow"><div class="t">' + title + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div><span class="sw' + (on ? ' on' : '') + '"></span></button>';
+  }
+  function renderSettings() {
+    setTab('settings'); setBar({ title: 'Sozlamalar' });
+    var al = get('alpha', 'new'), th = get('theme', 'auto'), fs = get('fs', 'md');
+    var exW = get('exWrong', true), exR = get('exRight', false);
+    var isHttp = /^https?:$/.test(location.protocol);
+    var canOff = 'caches' in window && isHttp;
+    view.innerHTML = '<div class="expanded"><h1>Sozlamalar</h1><p>Alifbo, köriniş va öqiş qulayliklari</p></div>' +
+      '<div class="settings-grid"><div>' +
+      '<div class="sub-h">Alifbo (yozuv tizimi)</div><div class="list">' +
+      radioRow('data-al', 'new', 'Yangi özbek lotin alifbosi', 'Standart · <span data-no-conv>ş, ç, ö, ğ</span>', al === 'new') +
+      radioRow('data-al', 'old', 'Anʼanaviy (eski) lotin alifbosi', 'Öqişga qulay muqobil · <span data-no-conv>sh, ch, oʻ, gʻ</span>', al === 'old') +
+      '</div><p class="muted" style="font-size:13px;margin:-4px 12px 6px">Tanlangan alifbo barça maʼruza, test, plakat, simulyator va menyularga darhol qöllaniladi.</p>' +
+      '<div class="sub-h">Köriniş (mavzu)</div><div class="list">' +
+      radioRow('data-th', 'auto', 'Tizim böyiça', 'Qurilma sozlamasiga moslaşadi', th === 'auto') +
+      radioRow('data-th', 'light', 'Yoruğ rejim', '', th === 'light') +
+      radioRow('data-th', 'dark', 'Qoronği rejim', '', th === 'dark') +
+      '</div>' +
+      '<div class="sub-h">Matn ölçami</div><div class="list"><div class="seg">' +
+      [['sm', 'Kiçik', '13px'], ['md', 'Oddiy', '15px'], ['lg', 'Katta', '17px'], ['xl', 'Juda katta', '18px']].map(function (x) {
+        return '<button data-fs="' + x[0] + '" class="' + (fs === x[0] ? 'on' : '') + '" style="font-size:' + x[2] + '">' + x[1] + '</button>';
+      }).join('') + '</div></div>' +
+      '</div><div>' +
+      '<div class="sub-h">Test sozlamalari</div><div class="list">' +
+      switchRow('swExW', 'Xato javobda izoh körsatiş', 'Notöğri javob bosilganda töğri javob va qisqa izoh çiqadi', exW) +
+      switchRow('swExR', 'Töğri javobda ham izoh körsatiş', 'Bilimni mustahkamlaş uçun har savoldan keyin izoh çiqadi', exR) +
+      '</div>' +
+      (isHttp ? '<div class="sub-h">Oflayn işlaş va yuklab oliş</div><div class="list">' +
+        '<a class="row c-blue" href="https://github.com/talabapc-tech/Majidova-Nigina---Inson-hayoti-davomida-rivojlani-i/archive/refs/heads/main.zip" target="_blank" rel="noopener"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Kompyuter uçun yuklab oliş (ZIP)</div><div class="s">Arxivni yeçib, index.html ni oçing — internetsiz işlaydi</div></div>' + ic('chev', 'chev') + '</a>' +
+        (canOff ? '<button class="row c-green" id="stOffl"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Brauzerga saqlaş (PWA)</div><div class="s">Barça 20 dars, plakat va simulyator şu qurilmaga saqlanadi</div></div><span class="val"></span></button>' : '') + '</div>' : '') +
+      '<div class="sub-h">Maʼlumotlar va zaxira</div><div class="list">' +
+      '<button class="row c-blue" id="stExp"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Natijalarni zaxiralaş (JSON)</div><div class="s">Örganilgan darslar va test natijalarini faylga saqlaş</div></div>' + ic('chev', 'chev') + '</button>' +
+      '<button class="row c-teal" id="stImp"><div class="ico">' + ic('flip') + '</div><div class="grow"><div class="t">Zaxiradan tiklaş</div><div class="s">Avval saqlangan JSON faylni yuklaş</div></div>' + ic('chev', 'chev') + '</button>' +
+      '<input type="file" id="stImpF" accept="application/json,.json" hidden>' +
+      '<button class="row noicon" id="stRs"><div class="grow"><div class="t" style="color:var(--red)">Barça natijalarni tozalaş</div><div class="s">Örganilgan darslar, test va imtihon natijalari öçiriladi</div></div></button>' +
+      '</div>' +
+      '<div class="sub-h">Ilova haqida</div><div class="list"><button class="row c-purple" id="stAb"><div class="ico">' + ic('info') + '</div><div class="grow"><div class="t">Resurs haqida</div><div class="s">' + esc(M.author) + ' · ' + esc(M.org) + '</div></div>' + ic('chev', 'chev') + '</button></div>' +
+      '</div></div>';
+    onScroll();
+    $$('[data-al]', view).forEach(function (b) {
+      b.onclick = function () { put('alpha', b.getAttribute('data-al')); syncStaticAlpha(); renderSettings(); };
+    });
+    $$('[data-th]', view).forEach(function (b) {
+      b.onclick = function () { put('theme', b.getAttribute('data-th')); applyTheme(); renderSettings(); };
+    });
+    $$('[data-fs]', view).forEach(function (b) {
+      b.onclick = function () { put('fs', b.getAttribute('data-fs')); applyFs(); renderSettings(); };
+    });
+    $('#swExW').onclick = function () { put('exWrong', !get('exWrong', true)); renderSettings(); };
+    $('#swExR').onclick = function () { put('exRight', !get('exRight', false)); renderSettings(); };
+    var ob = $('#stOffl');
+    if (ob && window.IHRAPP && window.IHRAPP.offlineAll) ob.onclick = function () { window.IHRAPP.offlineAll(ob); };
+    $('#stExp').onclick = function () {
+      var snap = { app: 'inson-hayoti-rtr', date: new Date().toISOString(), read: get('read', {}), score: get('score', {}), finalBest: get('finalBest', null), exams: get('exams', []) };
+      var blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'inson-hayoti-natijalar.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+    };
+    $('#stImp').onclick = function () { $('#stImpF').click(); };
+    $('#stImpF').onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var d = JSON.parse(rd.result);
+          if (!d || typeof d !== 'object') throw 0;
+          if (d.read) put('read', d.read);
+          if (d.score) put('score', d.score);
+          if ('finalBest' in d) put('finalBest', d.finalBest);
+          if (Array.isArray(d.exams)) put('exams', d.exams);
+          openDlg('<h2>Tiklandi</h2><p class="muted">Natijalar zaxira faylidan muvaffaqiyatli tiklandi.</p><div class="btn-row"><button class="btn" data-close>Yaxşi</button></div>');
+        } catch (e) {
+          openDlg('<h2>Xatolik</h2><p class="muted">Fayl formati notöğri. Faqat şu ilovadan saqlangan JSON faylni tanlang.</p><div class="btn-row"><button class="btn tonal" data-close>Yopiş</button></div>');
+        }
+      };
+      rd.readAsText(f);
+    };
+    $('#stAb').onclick = aboutDlg;
+    $('#stRs').onclick = function () {
+      openDlg('<h2>Natijalarni tozalaysizmi?</h2><p class="muted">Örganilgan darslar, test va imtihon natijalari öçiriladi. Sozlamalar (alifbo, mavzu, matn ölçami) saqlanib qoladi.</p>' +
+        '<div class="btn-row"><button class="btn gray" data-close>Bekor qiliş</button><button class="btn" style="background:var(--red)" id="rsOk">Tozalaş</button></div>');
+      $('#rsOk').onclick = function () {
+        ['read', 'score', 'exams', 'finalBest'].forEach(function (k) { try { localStorage.removeItem(LS + k); } catch (e) {} });
+        closeDlg();
+        renderSettings();
+      };
+    };
   }
 
   /* ======================================================
@@ -574,12 +770,14 @@
   function openViewer(svg, title, isPoster) {
     vTitle.textContent = title || '';
     vScroll.innerHTML = svg;
+    convertTree(vTitle); convertTree(vScroll);
     vPng.hidden = !isPoster; vPrint.hidden = !isPoster;
     vPng.onclick = function () { svgPng($('svg', vScroll), title); };
     vPrint.onclick = function () { printHtml(svg, false); };
     viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
   }
-  function closeViewer() { viewer.hidden = true; vScroll.innerHTML = ''; }
+  function closeViewer() { viewer.hidden = true; vScroll.innerHTML = ''; document.body.style.overflow = ''; }
   $('#viewerClose').onclick = closeViewer;
 
   function inlineSvgCss(svg) {
@@ -599,7 +797,7 @@
     if (!svg) return;
     var vb = (svg.getAttribute('viewBox') || '0 0 800 1333').split(/\s+/).map(Number);
     var w = vb[2] * 2, h = vb[3] * 2;
-    var blob = new Blob([inlineSvgCss(svg)], { type: 'image/svg+xml;çarset=utf-8' });
+    var blob = new Blob([inlineSvgCss(svg)], { type: 'image/svg+xml;charset=utf-8' });
     var url = URL.createObjectURL(blob), img = new Image();
     img.onload = function () {
       var c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -612,6 +810,7 @@
   function printHtml(html, landscape) {
     $('#pageStyle').textContent = landscape ? '@page{size:landscape}' : '@page{size:portrait}';
     $('#printArea').innerHTML = html;
+    convertTree($('#printArea'));
     document.body.classList.add('printing');
     window.print();
     setTimeout(function () { document.body.classList.remove('printing'); $('#printArea').innerHTML = ''; }, 300);
@@ -620,16 +819,18 @@
   var sheet = $('#sheet'), sheetBody = $('#sheetBody');
   function openDlg(html) { sheetBody.innerHTML = html; sheet.hidden = false; $$('[data-close]', sheet).forEach(function (x) { x.onclick = closeDlg; }); }
   function closeDlg() { sheet.hidden = true; }
+  sheet.onclick = function (e) { if (e.target === sheet) closeDlg(); };
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!viewer.hidden) closeViewer(); if (!sheet.hidden) closeDlg(); } });
 
   /* ---------- Tools moduliga API ---------- */
-  if (window.IHR_INIT) {
-    window.IHR_INIT({
-      P: P, M: M, V: V, view: view, $: $, $$: $$, esc: esc, rich: rich, plain: plain, ic: ic,
-      get: get, put: put, shuffle: shuffle, num: num, fmt: fmt, pad: pad, TOPICS: TOPICS,
-      setTab: setTab, setBar: setBar, onScroll: onScroll, cardH: cardH, loadAll: loadAll,
-      grade: grade, prepQs: prepQs, printHtml: printHtml, uzNorm: uzNorm, uzCmp: uzCmp
-    });
-  }
+  window.IHRAPP = {
+    P: P, M: M, V: V, view: view, $: $, $$: $$, esc: esc, rich: rich, plain: plain, ic: ic,
+    get: get, put: put, shuffle: shuffle, num: num, fmt: fmt, pad: pad, TOPICS: TOPICS,
+    setTab: setTab, setBar: setBar, onScroll: onScroll, cardH: cardH, loadAll: loadAll,
+    grade: grade, prepQs: prepQs, printHtml: printHtml, uzNorm: uzNorm, uzCmp: uzCmp,
+    openDlg: openDlg, closeDlg: closeDlg, toOldUz: toOldUz
+  };
+  if (window.IHR_INIT) window.IHR_INIT(window.IHRAPP);
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(function () {});

@@ -20,7 +20,9 @@ PASTKI PANEL
 - Testlar: mavzu testlari, yakuniy test (30 savol), imtihon rejimi (40 daqiqa).
 - Asboblar: PIES/omillar tahlilçisi, JSST kalkulyatori, 6 ta vaziyatli simulyator,
   rivojlaniş öyini, imtihon, çop etiladigan blanklar, luğat.
-- Natijalar: örganilgan mavzular, test natijalari, köriniş (yoruğ/qoronği).
+- Natijalar: örganilgan mavzular, test va imtihon natijalari.
+- Sozlamalar: Yangi (ş, ç, ö, ğ) ↔ Anʼanaviy (sh, ch, oʻ, gʻ) alifbo almaştiriş, yoruğ/qoronği rejim,
+  matn ölçami, test izohlari, JSON zaxira va kompyuter uçun ZIP yuklab oliş.
 
 TARKIBI
 index.html, manifest.webmanifest, sw.js, vercel.json

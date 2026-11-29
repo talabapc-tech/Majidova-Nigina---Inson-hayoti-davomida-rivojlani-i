@@ -34,11 +34,13 @@ window.IHR_INIT = function (A) {
       ['#/blank', 'print', 'Çop etiladigan blanklar', 'Kuzatuv, xronologiya, farovonlik, MDT, baholaş', 'purple'],
       ['#/glossary', 'abc', 'Umumiy luğat', 'Barça atamalar va kartoçkalar', 'teal']
     ];
+    var isHttp = /^https?:$/.test(location.protocol);
     view.innerHTML = head('Asboblar', 'Amaliy va mustaqil maşğulotlar uçun') +
-      '<div class="list">' + items.map(function (x) {
+      '<div class="list"><div class="tools-grid">' + items.map(function (x) {
         return '<a class="row c-' + x[4] + '" href="' + x[0] + '"><div class="ico">' + ic(x[1]) + '</div><div class="grow"><div class="t">' + x[2] + '</div><div class="s">' + x[3] + '</div></div>' + ic('chev', 'chev') + '</a>';
-      }).join('') + '</div>' +
-      ('caches' in window && /^https?:$/.test(location.protocol) ? '<div class="list"><button class="row c-green" id="offl"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Internetsiz işlaş uçun yuklab oliş</div><div class="s">Barça 20 dars, plakatlar va simulyator qurilmaga saqlanadi</div></div><span class="val"></span></button></div>' : '') +
+      }).join('') + '</div></div>' +
+      (isHttp ? '<div class="list"><a class="row c-blue" href="https://github.com/talabapc-tech/Majidova-Nigina---Inson-hayoti-davomida-rivojlani-i/archive/refs/heads/main.zip" target="_blank" rel="noopener"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Kompyuter uçun yuklab oliş (ZIP)</div><div class="s">Arxivni yeçib, index.html ni oçing — internetsiz işlaydi</div></div>' + ic('chev', 'chev') + '</a>' +
+      ('caches' in window ? '<button class="row c-green" id="offl"><div class="ico">' + ic('download') + '</div><div class="grow"><div class="t">Internetsiz işlaş uçun yuklab oliş</div><div class="s">Barça 20 dars, plakatlar va simulyator qurilmaga saqlanadi</div></div><span class="val"></span></button>' : '') + '</div>' : '') +
       '<div class="footer">' + esc(M.title) + '<br>' + esc(M.org) + '</div>';
     A.onScroll();
     var ob = $('#offl'); if (ob) ob.onclick = function () { offlineAll(ob); };
@@ -48,12 +50,13 @@ window.IHR_INIT = function (A) {
     var urls = ['./', 'index.html', 'manifest.webmanifest', 'assets/icon.svg', 'assets/app.css' + V, 'assets/data.js' + V, 'assets/tools.js' + V, 'assets/app.js' + V, 'assets/stages.js' + V, 'assets/scenarios.js' + V];
     for (var i = 1; i <= 20; i++) { urls.push('assets/topics/u' + pad(i) + '.js' + V); urls.push('assets/posters/p' + pad(i) + '.js' + V); }
     var done = 0, lbl = $('.val', btn); btn.disabled = true;
-    caches.open('ihr-v1').then(function (c) {
+    caches.open('ihr-v2').then(function (c) {
       return urls.reduce(function (p, u) {
         return p.then(function () { return c.add(u).catch(function () {}).then(function () { done++; lbl.textContent = Math.round(done / urls.length * 100) + '%'; }); });
       }, Promise.resolve());
     }).then(function () { lbl.textContent = '✓'; btn.disabled = false; $('.s', btn).textContent = 'Tayyor: endi internetsiz ham işlaydi'; });
   }
+  A.offlineAll = offlineAll;
 
   /* ======================================================
      HAYOT BOSQICHLARI VA PIES MA'LUMOTNOMASI
@@ -115,7 +118,7 @@ window.IHR_INIT = function (A) {
     ];
     function updBmi() {
       var w = num($('#cw').value), h = num($('#ch').value) / 100;
-      if (!w || !h) return;
+      if (!(w > 0) || !(h > 0)) { $('#cbmi').innerHTML = '<b>—</b><small>Musbat qiymatlarni kiriting</small>'; return; }
       var b = w / (h * h);
       var t = b < 18.5 ? 'Vazn yetişmovçiligi' : b < 25 ? 'Meʼyoriy vazn' : b < 30 ? 'Ortiqça vazn' : 'Semizlik (xavf yuqori)';
       $('#cbmi').innerHTML = '<b>' + fmt(b, 1) + ' kg/m²</b><small>' + t + ' · Soğlom oraliq: 18,5–24,9</small>';
@@ -144,9 +147,9 @@ window.IHR_INIT = function (A) {
         if (sc) return runSim(el, sc);
       }
       el.innerHTML = head('Vaziyatli simulyator', '6 ta tarmoqlanuvçi klinik va ijtimoiy parvariş vaziyati') +
-        '<div class="list">' + all.map(function (s, i) {
+        '<div class="list"><div class="tools-grid">' + all.map(function (s, i) {
           return '<a class="row c-' + ['teal', 'orange', 'purple', 'red', 'blue', 'green'][i % 6] + '" href="#/sim/' + s.id + '"><div class="ico">' + (i + 1) + '</div><div class="grow"><div class="t">' + esc(s.title) + '</div><div class="s">' + esc(s.stage) + ' · ' + esc(s.level) + '</div></div>' + ic('chev', 'chev') + '</a>';
-        }).join('') + '</div>';
+        }).join('') + '</div></div>';
       A.onScroll();
     });
   };
@@ -215,13 +218,18 @@ window.IHR_INIT = function (A) {
       view.innerHTML = head('Rivojlaniş öyini', 'Mos bosqiç, PIES sohasi yoki omilni toping') +
         '<div class="q-meta"><span>Raund ' + (idx + 1) + ' / ' + deck.length + '</span><span>Ball: ' + score + '</span></div><div class="q-bar"><i style="width:' + (idx / deck.length * 100) + '%"></i></div>' +
         '<div class="card"><div class="q-text" style="margin:0">' + esc(c[0]) + '</div></div>' +
-        opts.map(function (o, k) { return '<button class="opt" data-v="' + esc(o) + '"><span class="let">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>'; }).join('');
+        opts.map(function (o, k) { return '<button class="opt" data-v="' + esc(o) + '"><span class="let">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '<div id="gnx"></div>';
       $$('.opt', view).forEach(function (b) {
         b.onclick = function () {
           var ok = b.getAttribute('data-v') === c[1];
           if (ok) score++;
           $$('.opt', view).forEach(function (x) { x.disabled = true; if (x.getAttribute('data-v') === c[1]) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
-          setTimeout(function () { idx++; draw(); }, 750);
+          if (!ok && get('exWrong', true)) {
+            $('#gnx').innerHTML = '<div class="explain bad"><b>✕ Notöğri. Töğri javob: ' + esc(c[1]) + '</b><div style="margin-top:4px">«' + esc(c[0]) + '» körsatkiçi «' + esc(c[1]) + '» guruhiga tegişli.</div></div><div class="btn-row"><button class="btn" id="gstep">Keyingi</button></div>';
+            $('#gstep').onclick = function () { idx++; draw(); };
+          } else {
+            setTimeout(function () { idx++; draw(); }, 750);
+          }
         };
       });
       A.onScroll();
@@ -232,26 +240,30 @@ window.IHR_INIT = function (A) {
   /* ======================================================
      IMTIHON REJIMI (30 SAVOL, 40 DAQIQA)
      ====================================================== */
-  R.exam = function () {
-    A.setTab('tests'); A.setBar({ back: '#/tests', title: 'Imtihon' });
-    view.innerHTML = head('Imtihon rejimi', '30 ta savol · 40 daqiqa · A, B, C öquv maqsadlari böyiça') +
-      '<div class="card"><p>Imtihonda barça 20 darsdan tasodifiy 30 ta savol beriladi. Yakunida umumiy ball va har bir öquv maqsadi (A, B, C) böyiça natija körsatiladi.</p><div class="btn-row"><button class="btn" id="estart">Imtihonni boşlaş</button></div></div>';
-    A.onScroll();
-    $('#estart').onclick = function () {
+  var examTid = null;
+  R.exam = function (args) {
+    if (examTid) { clearInterval(examTid); examTid = null; }
+    A.setTab('tests');
+    if (args && args[0] === 'run') {
+      A.setBar({ back: '#/exam', title: 'Imtihon' });
       view.innerHTML = '<div class="spinner"></div>';
       A.loadAll().then(function (arr) {
         var pool = [];
         arr.forEach(function (d, ti) {
-          if (d && d.tests) d.tests.forEach(function (q) { pool.push({ q: q.q, o: q.o, a: q.a, sec: TOPICS[ti].sec.n }); });
+          if (d && d.tests) d.tests.forEach(function (q) { pool.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', sec: TOPICS[ti].sec.n }); });
         });
+        if (!pool.length) { view.innerHTML = '<div class="empty">Savollar topilmadi.</div>'; return; }
         var qs = shuffle(pool).slice(0, 30).map(function (q) {
           var ord = shuffle(q.o.map(function (_, i) { return i; }));
-          return { q: q.q, o: ord.map(function (i) { return q.o[i]; }), a: ord.indexOf(q.a), sec: q.sec };
+          return { q: q.q, o: ord.map(function (i) { return q.o[i]; }), a: ord.indexOf(q.a), e: q.e, sec: q.sec };
         });
         var ans = new Array(qs.length).fill(-1), cur = 0, secLeft = 40 * 60;
-        var tid = setInterval(function () {
-          secLeft--; var tm = $('#etm');
-          if (tm) { tm.textContent = pad(Math.floor(secLeft / 60)) + ':' + pad(secLeft % 60); if (secLeft < 300) tm.classList.add('low'); }
+        examTid = setInterval(function () {
+          var tm = $('#etm');
+          if (!tm || !document.body.contains(tm)) { clearInterval(examTid); examTid = null; return; }
+          secLeft--;
+          tm.textContent = pad(Math.floor(secLeft / 60)) + ':' + pad(secLeft % 60);
+          if (secLeft < 300) tm.classList.add('low');
           if (secLeft <= 0) finish();
         }, 1000);
         function draw() {
@@ -267,7 +279,7 @@ window.IHR_INIT = function (A) {
           $('#enx').onclick = function () { if (cur + 1 < qs.length) { cur++; draw(); } else finish(); };
         }
         function finish() {
-          clearInterval(tid);
+          if (examTid) { clearInterval(examTid); examTid = null; }
           var ok = 0, byS = { A: [0, 0], B: [0, 0], C: [0, 0] }, wrong = [];
           qs.forEach(function (q, i) {
             byS[q.sec][1]++;
@@ -282,12 +294,17 @@ window.IHR_INIT = function (A) {
               return '<div class="sec-res c-' + ['teal', 'purple', 'blue'][si] + '"><b>' + s + ' maqsad</b><div class="bar"><i style="width:' + sp + '%"></i></div><span>' + byS[s][0] + '/' + byS[s][1] + ' (' + sp + '%)</span></div>';
             }).join('') + '<div class="btn-row"><a class="btn tonal" href="#/tests">Testlar sahifasiga</a></div></div>' +
             (wrong.length ? '<div class="sub-h">Xato qilingan savollar</div><div class="list">' + wrong.map(function (q) {
-              return '<div class="row noicon" style="cursor:default"><div class="grow"><div class="t">' + rich(q.q) + '</div><div class="s" style="color:var(--green)">✓ ' + rich(q.o[q.a]) + '</div></div></div>';
+              return '<div class="row noicon" style="cursor:default"><div class="grow"><div class="t">' + rich(q.q) + '</div><div class="s" style="color:var(--green)">✓ ' + rich(q.o[q.a]) + '</div>' + (q.e ? '<div class="s" style="color:var(--text2);margin-top:4px">' + rich(q.e) + '</div>' : '') + '</div></div>';
             }).join('') + '</div>' : '');
         }
         draw();
       });
-    };
+      return;
+    }
+    A.setBar({ back: '#/tests', title: 'Imtihon' });
+    view.innerHTML = head('Imtihon rejimi', '30 ta savol · 40 daqiqa · A, B, C öquv maqsadlari böyiça') +
+      '<div class="card"><p>Imtihonda barça 20 darsdan tasodifiy 30 ta savol beriladi. Yakunida umumiy ball va har bir öquv maqsadi (A, B, C) böyiça natija körsatiladi.</p><div class="btn-row"><a class="btn" href="#/exam/run">Imtihonni boşlaş</a></div></div>';
+    A.onScroll();
   };
 
   /* ======================================================

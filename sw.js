@@ -1,6 +1,6 @@
 /* Service worker: tarmoq birinchi, internet bo'lmasa saqlangan nusxa */
-var CACHE = 'ihr-v1';
-var CORE = ['./', 'index.html', 'manifest.webmanifest', 'assets/icon.svg'];
+var CACHE = 'ihr-v2';
+var CORE = ['./', 'index.html', 'manifest.webmanifest', 'assets/icon.svg', 'assets/app.css?v=2', 'assets/data.js?v=2', 'assets/tools.js?v=2', 'assets/app.js?v=2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
