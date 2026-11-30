@@ -26,12 +26,14 @@ window.IHR_INIT = function (A) {
   R.tools = function () {
     A.setTab('tools'); A.setBar({ title: 'Asboblar' });
     var items = [
+      ['#/psa', 'doc', 'Namunaviy PSA (12 soat)', '3 ta rasmiy keys-stadi, 2 vazifa, A.P1–C.D2 mezonlari', 'purple'],
+      ['#/guide', 'book', 'Öqitiş qöllanmasi va manbalar', 'Pearson Delivery Guide, 10 ta xalqaro sayt va darsliklar', 'blue'],
       ['#/stages', 'stages', 'Hayot bosqiçlari va PIES', '6 bosqiç böyiça töliq maʼlumotnoma', 'teal'],
       ['#/calc', 'calc', 'Salomatlik va rivojlaniş kalkulyatori', 'BMI, uyqu, jismoniy faollik meʼyorlari (JSST)', 'blue'],
       ['#/sim', 'alert', 'Vaziyatli simulyator (Case-study)', '6 ta tarmoqlanuvçi klinik vaziyat', 'red'],
       ['#/game', 'shuffle', 'Rivojlaniş öyini', 'Körsatkiç qaysi bosqiç va PIES sohasida?', 'orange'],
       ['#/exam', 'clock', 'Imtihon rejimi', '30 savol, 40 daqiqa, A/B/C tahlil', 'green'],
-      ['#/blank', 'print', 'Çop etiladigan blanklar', 'Kuzatuv, xronologiya, farovonlik, MDT, baholaş', 'purple'],
+      ['#/blank', 'print', 'Çop etiladigan blanklar', 'Kuzatuv, xronologiya, farovonlik, MDT, PSA haqiqiylik', 'purple'],
       ['#/glossary', 'abc', 'Umumiy luğat', 'Barça atamalar va kartoçkalar', 'teal']
     ];
     var isHttp = /^https?:$/.test(location.protocol);
@@ -47,10 +49,10 @@ window.IHR_INIT = function (A) {
   };
 
   function offlineAll(btn) {
-    var urls = ['./', 'index.html', 'manifest.webmanifest', 'assets/icon.svg', 'assets/app.css' + V, 'assets/data.js' + V, 'assets/tools.js' + V, 'assets/app.js' + V, 'assets/stages.js' + V, 'assets/scenarios.js' + V];
+    var urls = ['./', 'index.html', 'manifest.webmanifest', 'assets/icon.svg', 'assets/app.css' + V, 'assets/data.js' + V, 'assets/tools.js' + V, 'assets/app.js' + V, 'assets/stages.js' + V, 'assets/scenarios.js' + V, 'assets/psa.js' + V];
     for (var i = 1; i <= 20; i++) { urls.push('assets/topics/u' + pad(i) + '.js' + V); urls.push('assets/posters/p' + pad(i) + '.js' + V); }
     var done = 0, lbl = $('.val', btn); btn.disabled = true;
-    caches.open('ihr-v2').then(function (c) {
+    caches.open('ihr-v4').then(function (c) {
       return urls.reduce(function (p, u) {
         return p.then(function () { return c.add(u).catch(function () {}).then(function () { done++; lbl.textContent = Math.round(done / urls.length * 100) + '%'; }); });
       }, Promise.resolve());
@@ -345,6 +347,17 @@ window.IHR_INIT = function (A) {
           '<tr><td>Ijtimoiy aloqa va yaşaş şaroiti</td><td></td><td></td><td></td></tr>' +
           '<tr><td>Ovqatlaniş va profilaktika</td><td></td><td></td><td></td></tr></table>' +
           '<div class="ln-f"><b>Şaxsning öz fikri va roziligi:</b></div></div>'
+      },
+      {
+        t: '4. PSA Haqiqiylikni tasdiqlaş varaqasi',
+        html: '<div class="blank"><h4>Pearson BTEC International 3-daraja · 1-modul: Inson hayoti davomida rivojlanişi</h4><h3>PSA HAQIQIYLIKNI TASDIQLAŞ VARAQASI</h3>' +
+          '<div class="ln-f"><b>Talaba F.I.Ş.:</b></div><div class="ln-f"><b>Guruh / Markaz:</b></div>' +
+          '<div class="ln-f"><b>Topşiriq nomi:</b> Inson ösişi va rivojlanişi (1- va 2-vazifa, ~12 soat)</div>' +
+          '<table><tr><th>Vazifa</th><th>Topşirilgan dalil formati (matn / audio-video / taqdimot)</th><th>Harvard havola</th><th>Topşiriş sanasi</th></tr>' +
+          '<tr><td><b>1-vazifa: Keys-stadilar tahlili</b> (A.P1–AB.D1)</td><td></td><td>☐ Ha</td><td></td></tr>' +
+          '<tr><td><b>2-vazifa: Salomatlik kampaniyasi</b> (C.P5–C.D2)</td><td></td><td>☐ Ha</td><td></td></tr></table>' +
+          '<p style="font-size:13px;margin:12px 0">Men uşbu baholaş işida taqdim etilgan barça dalillar özim tomonidan mustaqil bajarilganini va boşqa manbalardan olingan maʼlumotlar Harvard uslubida havola qilinganini tasdiqlayman.</p>' +
+          '<div class="ln-f"><b>Talaba imzosi va sana:</b></div><div class="ln-f"><b>Baholovçi öqituvçi (Majidova Nigina) imzosi:</b></div></div>'
       }
     ];
     var cur = 0;
@@ -359,5 +372,91 @@ window.IHR_INIT = function (A) {
     $('#bpr').onclick = function () { A.printHtml(BLANKS[cur].html, cur === 1); };
     draw();
     A.onScroll();
+  };
+
+  /* ======================================================
+     NAMUNAVIY PSA (PEARSON BAHOLAŞ TOPŞIRIĞI — 12 SOAT)
+     ====================================================== */
+  R.psa = function () {
+    A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Namunaviy PSA' });
+    view.innerHTML = head('Namunaviy PSA', 'Pearson tomonidan belgilangan topşiriq · 12 soat · 3 keys-stadi') + '<div id="psabody"><div class="spinner"></div></div>';
+    A.onScroll();
+    loadScript('assets/psa.js' + V).then(function () {
+      var D = window.IHR_PSA, el = $('#psabody');
+      if (!el || !D) return;
+      var TABS = [['ov', 'Umumiy'], ['cs', '3 ta Keys-stadi'], ['tk', '1- va 2-vazifa'], ['cr', 'Mezonlar (A.P1–C.D2)']];
+      var cur = 'ov';
+      el.innerHTML = '<div class="chips-wrap"><div class="chips" id="psach">' + TABS.map(function (t) {
+        return '<button class="chip" data-t="' + t[0] + '" aria-pressed="' + (t[0] === cur) + '">' + t[1] + '</button>';
+      }).join('') + '</div></div><div id="psac"></div>';
+      function draw() {
+        $$('.chip', el).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === cur); });
+        var box = $('#psac', el);
+        if (cur === 'ov') {
+          box.innerHTML =
+            '<div class="card c-purple">' + A.cardH('star', esc(D.meta.task_name)) +
+            '<p class="muted">' + esc(D.meta.level) + ' · ' + esc(D.meta.hours) + '</p>' +
+            '<p>' + esc(D.meta.context) + '</p>' +
+            '<div class="btn-row"><a class="btn tonal" href="assets/docs/psa_namuna.docx" download>' + ic('download') + 'Rasmiy PSA (.docx)</a><a class="btn tonal" href="#/blank">' + ic('print') + 'Haqiqiylik varaqasi</a></div></div>' +
+            '<div class="card c-teal">' + A.cardH('person', 'Talabalar uçun qoidalar') + '<ul>' + D.rules.student.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+            '<div class="card c-orange">' + A.cardH('info', 'Öqituvçilar uçun baholaş şartlari') + '<ul>' + D.rules.teacher.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+        } else if (cur === 'cs') {
+          box.innerHTML = D.cases.map(function (c) {
+            return '<div class="card c-' + c.color + '">' + A.cardH('person', esc(c.name) + ' (' + esc(c.age) + ')') +
+              '<p>' + esc(c.bg) + '</p>' +
+              '<p><b>Soğliq holati:</b> ' + esc(c.condition) + '<br><b>Salomatlikni mustahkamlaş yönalişi:</b> ' + esc(c.focus) + '</p>' +
+              '<div class="sub-lbl">Hayot bosqiçlari</div><ul>' + c.stages.map(function (s) { return '<li><b>' + esc(s[0]) + ':</b> ' + esc(s[1]) + '</li>'; }).join('') + '</ul>' +
+              '<div class="sub-lbl">Taʼsir qiluvçi omillar</div><ul>' + c.factors.map(function (f) { return '<li><b>' + esc(f[0]) + ':</b> ' + esc(f[1]) + '</li>'; }).join('') + '</ul>' +
+              '<div class="sub-lbl">Soğliqdagi tengsizlik va kamsitiş</div><ul>' + c.inequality.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
+              '<div class="sub-lbl">Iştirök etuvçi mutaxassislar</div><ul>' + c.pros.map(function (p) { return '<li><b>' + esc(p[0]) + ':</b> ' + esc(p[1]) + '</li>'; }).join('') + '</ul></div>';
+          }).join('');
+        } else if (cur === 'tk') {
+          box.innerHTML = D.tasks.map(function (t, i) {
+            return '<div class="card c-' + (i ? 'blue' : 'purple') + '">' + A.cardH('doc', esc(t.num + ': ' + t.title)) +
+              '<p><span class="badge ' + (i ? 'C' : 'B') + '">' + esc(t.codes) + '</span></p>' +
+              '<p>' + esc(t.desc) + '</p>' +
+              '<div class="sub-lbl">Javobga qöyiladigan talablar</div><ul>' + t.reqs.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+              '<div class="sub-lbl">Talab etiladigan dalillar röyxati</div><ul>' + t.evidence.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+          }).join('');
+        } else {
+          var col = { Pass: 'orange', Merit: 'blue', Distinction: 'green' };
+          function critList(arr) {
+            return arr.map(function (x) {
+              return '<div class="crit c-' + (col[x[1]] || 'teal') + '"><div class="g" style="font-size:13px">' + esc(x[0]) + '</div><div><b>' + esc(x[1]) + '</b><p>' + esc(x[2]) + '</p></div></div>';
+            }).join('');
+          }
+          box.innerHTML = '<div class="card">' + A.cardH('star', 'A va B öquv maqsadlari (1-vazifa)') + critList(D.criteria.ab) + '</div>' +
+            '<div class="card">' + A.cardH('star', 'C öquv maqsadi (2-vazifa)') + critList(D.criteria.c) + '</div>';
+        }
+      }
+      $$('.chip', el).forEach(function (b) { b.onclick = function () { cur = b.getAttribute('data-t'); draw(); }; });
+      draw();
+    });
+  };
+
+  /* ======================================================
+     ÖQITIŞ QÖLLANMASI VA XALQARO MANBALAR (DELIVERY GUIDE)
+     ====================================================== */
+  R.guide = function () {
+    A.setTab('tools'); A.setBar({ back: '#/tools', title: 'Öqitiş qöllanmasi' });
+    view.innerHTML = head('Öqitiş qöllanmasi', 'Pearson Delivery Guide · metodika, veb-saytlar va darsliklar') + '<div id="gdbody"><div class="spinner"></div></div>';
+    A.onScroll();
+    loadScript('assets/psa.js' + V).then(function () {
+      var D = window.IHR_PSA, el = $('#gdbody');
+      if (!el || !D) return;
+      var G = D.guide;
+      el.innerHTML =
+        '<div class="card c-teal">' + A.cardH('book', 'Modulga yondaşuv (60 soat / 12 soat PSA)') + '<p>' + esc(G.approach) + '</p>' +
+        '<div class="btn-row"><a class="btn tonal" href="assets/docs/oqitish_qollanmasi.docx" download>' + ic('download') + 'Öqitiş qöllanmasi (.docx)</a><a class="btn tonal" href="#/psa">' + ic('doc') + 'Namunaviy PSA</a></div></div>' +
+        '<div class="card">' + A.cardH('stages', 'A, B, C öquv maqsadlarini öqitiş metodikasi') +
+        G.aims.map(function (a, i) {
+          return '<div class="crit c-' + ['teal', 'purple', 'blue'][i] + '"><div class="g">' + 'ABC'[i] + '</div><div><b>' + esc(a[0]) + '</b><p>' + esc(a[1]) + '</p></div></div>';
+        }).join('') + '</div>' +
+        '<div class="sub-h">Tavsiya etilgan xalqaro veb-saytlar (10 ta)</div><div class="list">' +
+        G.websites.map(function (w) {
+          return '<a class="row c-blue" href="' + esc(w[1]) + '" target="_blank" rel="noopener"><div class="ico">' + ic('info') + '</div><div class="grow"><div class="t">' + esc(w[0]) + '</div><div class="s">' + esc(w[2]) + '</div></div>' + ic('chev', 'chev') + '</a>';
+        }).join('') + '</div>' +
+        '<div class="card">' + A.cardH('abc', 'Rasmiy Pearson darsliklari') + '<ul>' + G.books.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>';
+    });
   };
 };

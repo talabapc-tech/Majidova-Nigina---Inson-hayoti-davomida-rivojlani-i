@@ -7,7 +7,7 @@
   var tbBack = document.getElementById('tbBack');
   var tbTitle = document.getElementById('tbTitle');
   var tbRight = document.getElementById('tbRight');
-  var V = '?v=2';
+  var V = '?v=4';
 
   /* ---------- Yordamchilar ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -209,6 +209,10 @@
       var ts = TOPICS.filter(function (t) { return t.sec === s; });
       html += '<div class="list home-sec c-' + s.color + '"><div class="list-h"><span class="num">' + s.n + '</span><b>' + esc(s.title) + '</b></div><div class="sec-grid">' + ts.map(topicRow).join('') + '</div></div>';
     });
+    html += '<div class="list home-sec c-purple"><div class="list-h"><span class="num">★</span><b>Rasmiy Pearson BTEC baholaş va öqitiş materiallari</b></div><div class="sec-grid">' +
+      '<a class="row c-purple" href="#/psa"><div class="ico">' + ic('doc') + '</div><div class="grow"><div class="t">Namunaviy PSA (12 soat)</div><div class="s">3 ta rasmiy keys-stadi (Rukhsana, Francis, Sidiq), 2 vazifa, A.P1–C.D2</div></div>' + ic('chev', 'chev') + '</a>' +
+      '<a class="row c-blue" href="#/guide"><div class="ico">' + ic('book') + '</div><div class="grow"><div class="t">Öqitiş qöllanmasi (Delivery Guide)</div><div class="s">A/B/C metodika, 10 ta xalqaro veb-sayt va rasmiy darsliklar</div></div>' + ic('chev', 'chev') + '</a>' +
+      '</div></div>';
     html += '<div class="footer">' + esc(M.program) + '<br>' + esc(M.org) + ', ' + esc(M.region) + '<br>' + esc(M.year) + '</div>';
     view.innerHTML = html;
     var ab = $('#about'); ab.onclick = aboutDlg; ab.onkeydown = function (e) { if (e.key === 'Enter') aboutDlg(); };
@@ -220,7 +224,7 @@
   }
   function aboutDlg() {
     openDlg('<h2>Resurs haqida</h2><div class="list" style="background:var(--card2)">' +
-      kv('Modul', M.title) + kv('Dastur', M.program) + kv('Hajmi', M.hours.jami + ' soat (' + M.hours.darslar + ' dars × ' + M.hours.davomiylik + ' soat)') +
+      kv('Modul', M.title) + kv('Dastur', M.program) + kv('Hajmi', M.hours.jami + ' soat (' + M.hours.darslar + ' dars × ' + M.hours.davomiylik + ' soat; şundan 12 soat PSA baholaşi)') +
       kv('Muallif', M.author) + kv('Muassasa', M.org + ', ' + M.region) + kv('Öquv yili', M.year) + '</div>' +
       '<p class="muted" style="font-size:14px">Şartli belgilar: <b>IS</b> — mustaqil örganiş, <b>C</b> — öqituvçi boşçiligidagi sinf maşğuloti, <b>GS</b> — mehmon maʼruzaçi, <b>PSA</b> — Pearson topşiriği. Resurs internetsiz işlaydi.</p>' +
       '<div class="btn-row"><button class="btn tonal" data-close>Yopiş</button></div>');
